@@ -80,7 +80,7 @@
         <div class="text-center mt-12">
             <a href="{{ route('products.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 text-nexus-navy-900 font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
                 View All Products
-                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
             </a>
@@ -155,14 +155,14 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div class="space-y-4">
                         <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-cyan/10 flex items-center justify-center mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-nexus-cyan/10 flex items-center justify-center mb-3" aria-hidden="true">
                                 <svg class="w-5 h-5 text-nexus-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
                             </div>
                             <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Technical Deep-Dives</h4>
                             <p class="text-nexus-navy-500 text-xs">Architecture decisions and performance optimizations</p>
                         </div>
                         <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-orange/10 flex items-center justify-center mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-nexus-orange/10 flex items-center justify-center mb-3" aria-hidden="true">
                                 <svg class="w-5 h-5 text-nexus-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                             </div>
                             <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Product Updates</h4>
@@ -171,14 +171,14 @@
                     </div>
                     <div class="space-y-4 mt-8">
                         <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-cyan/10 flex items-center justify-center mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-nexus-cyan/10 flex items-center justify-center mb-3" aria-hidden="true">
                                 <svg class="w-5 h-5 text-nexus-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
                             </div>
                             <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Industry Analysis</h4>
                             <p class="text-nexus-navy-500 text-xs">Trends shaping the future of AI infrastructure</p>
                         </div>
                         <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-orange/10 flex items-center justify-center mb-3">
+                            <div class="w-10 h-10 rounded-lg bg-nexus-orange/10 flex items-center justify-center mb-3" aria-hidden="true">
                                 <svg class="w-5 h-5 text-nexus-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                             </div>
                             <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Case Studies</h4>
@@ -220,7 +220,7 @@
         <div class="text-center mt-12">
             <a href="{{ route('blog.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 text-nexus-navy-900 font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
                 View All Posts
-                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
             </a>
@@ -268,7 +268,7 @@
                         <p class="text-nexus-navy-500 text-sm leading-relaxed mb-4">{{ $case['excerpt'] }}</p>
                         <div class="flex items-center gap-2 text-nexus-cyan text-sm font-semibold">
                             {{ $case['results'] }}
-                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <path d="M5 12h14M12 5l7 7-7 7"/>
                             </svg>
                         </div>
@@ -280,7 +280,7 @@
         <div class="text-center mt-12">
             <a href="{{ route('case-studies.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 text-nexus-navy-900 font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
                 View All Case Studies
-                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
             </a>

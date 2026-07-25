@@ -7,6 +7,9 @@
     <title>{{ $pageTitle ?? 'NexusCore Technologies' }} | Intelligent Infrastructure for the AI Era</title>
     <meta name="description" content="{{ $metaDescription ?? 'NexusCore Technologies delivers cloud infrastructure and AI platform solutions from Dublin, Ireland. Scale your AI workloads with intelligent infrastructure.' }}">
     <meta name="keywords" content="cloud infrastructure, AI platform, machine learning, cloud computing, Dublin, Ireland, NexusCore">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <meta name="theme-color" content="#0F172A">
 
     <meta property="og:title" content="{{ $pageTitle ?? 'NexusCore Technologies' }}">
     <meta property="og:description" content="{{ $metaDescription ?? 'Intelligent Infrastructure for the AI Era' }}">
@@ -28,6 +31,8 @@
     @stack('head')
 </head>
 <body class="bg-white text-nexus-navy-950 font-sans antialiased dark:bg-nexus-dark dark:text-white" x-data="{ darkMode: localStorage.getItem('darkMode') === 'true' }" x-init="$watch('darkMode', val => { localStorage.setItem('darkMode', val); document.documentElement.classList.toggle('dark', val); })" :class="{ 'dark': darkMode }">
+
+    <x-skip-to-content />
 
     <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100 dark:bg-nexus-navy-950/80 dark:border-nexus-navy-800" x-data="{ mobileOpen: false, scrolled: false }" x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 20 })" :class="{ 'shadow-lg shadow-nexus-navy-950/5 dark:shadow-black/20': scrolled }">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -114,7 +119,7 @@
         </div>
     </nav>
 
-    <main class="min-h-screen">
+    <main id="main-content" class="min-h-screen">
         @yield('content')
     </main>
 

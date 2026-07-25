@@ -74,3 +74,8 @@ Route::get('/search', function (Request $request) {
 
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 Route::get('/rss', [\App\Http\Controllers\RssController::class, 'index'])->name('rss');
+
+Route::get('/robots.txt', function () {
+    $robots = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: " . config('seo.site_url', 'https://nexuscore.io') . "/sitemap.xml\n";
+    return response($robots, 200)->header('Content-Type', 'text/plain');
+})->name('robots');

@@ -42,7 +42,7 @@
                 'w-12 h-12 rounded-xl flex items-center justify-center mb-4',
                 'bg-nexus-cyan/10 text-nexus-cyan' => !$dark,
                 'bg-nexus-cyan/10 text-nexus-cyan' => $dark,
-            ])>
+            ]) aria-hidden="true">
                 {!! $icon !!}
             </div>
         @endif
