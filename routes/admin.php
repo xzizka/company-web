@@ -1,0 +1,68 @@
+<?php
+
+use App\Http\Controllers\Admin\DashboardController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\EnsureUserIsAdmin;
+
+Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Pages
+    Route::resource('pages', \App\Http\Controllers\Admin\AdminPageController::class);
+
+    // Blog (views use admin.blog.* routes)
+    Route::resource('blog', \App\Http\Controllers\Admin\AdminBlogController::class)->parameters([
+        'blog' => 'article',
+    ]);
+
+    // Categories
+    Route::resource('categories', \App\Http\Controllers\Admin\AdminCategoryController::class);
+
+    // Authors
+    Route::resource('authors', \App\Http\Controllers\Admin\AdminAuthorController::class);
+
+    // Services
+    Route::resource('services', \App\Http\Controllers\Admin\AdminServiceController::class);
+
+    // Products
+    Route::resource('products', \App\Http\Controllers\Admin\AdminProductController::class);
+
+    // Pricing (views use admin.pricing.* routes)
+    Route::resource('pricing', \App\Http\Controllers\Admin\AdminPricingController::class)->parameters([
+        'pricing' => 'plan',
+    ]);
+
+    // Case Studies
+    Route::resource('case-studies', \App\Http\Controllers\Admin\AdminCaseStudyController::class);
+
+    // Testimonials
+    Route::resource('testimonials', \App\Http\Controllers\Admin\AdminTestimonialController::class);
+
+    // Team (views use admin.team.* routes)
+    Route::resource('team', \App\Http\Controllers\Admin\AdminTeamController::class)->parameters([
+        'team' => 'member',
+    ]);
+
+    // Customers
+    Route::resource('customers', \App\Http\Controllers\Admin\AdminCustomerController::class);
+
+    // Careers
+    Route::resource('careers', \App\Http\Controllers\Admin\AdminCareerController::class);
+    Route::post('careers/{career}/restore', [\App\Http\Controllers\Admin\AdminCareerController::class, 'restore'])->name('careers.restore');
+
+    // FAQs
+    Route::resource('faqs', \App\Http\Controllers\Admin\AdminFaqController::class);
+
+    // Settings
+    Route::get('settings', [\App\Http\Controllers\Admin\AdminSettingController::class, 'index'])->name('settings.index');
+    Route::put('settings', [\App\Http\Controllers\Admin\AdminSettingController::class, 'update'])->name('settings.update');
+
+    // Contact Messages (views use admin.contacts.* routes)
+    Route::get('contacts', [\App\Http\Controllers\Admin\AdminContactController::class, 'index'])->name('contacts.index');
+    Route::get('contacts/{message}', [\App\Http\Controllers\Admin\AdminContactController::class, 'show'])->name('contacts.show');
+    Route::delete('contacts/{message}', [\App\Http\Controllers\Admin\AdminContactController::class, 'destroy'])->name('contacts.destroy');
+
+    // Newsletter
+    Route::get('newsletter', [\App\Http\Controllers\Admin\AdminNewsletterController::class, 'index'])->name('newsletter.index');
+    Route::delete('newsletter/{subscriber}', [\App\Http\Controllers\Admin\AdminNewsletterController::class, 'destroy'])->name('newsletter.destroy');
+});

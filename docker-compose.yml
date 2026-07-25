@@ -1,0 +1,45 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: base
+    container_name: nexuscore-app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+      - .env:/var/www/html/.env
+      - ./database:/var/www/html/database
+      - ./storage:/var/www/html/storage
+    networks:
+      - nexuscore
+
+  nginx:
+    image: nginx:alpine
+    container_name: nexuscore-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app
+    networks:
+      - nexuscore
+
+  node:
+    image: node:22-alpine
+    container_name: nexuscore-node
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    command: sh -c "npm install && npm run build"
+    networks:
+      - nexuscore
+
+networks:
+  nexuscore:
+    driver: bridge

@@ -1,0 +1,21 @@
+{
+    "name": "nexuscore-company-web",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "lint": "eslint resources/js --ext .js",
+        "format": "prettier --write resources/js/**/*.{js,css}"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.9",
+        "@tailwindcss/typography": "^0.5.15",
+        "alpinejs": "^3.14.8",
+        "autoprefixer": "^10.4.20",
+        "laravel-vite-plugin": "^1.2.0",
+        "postcss": "^8.5.3",
+        "tailwindcss": "^3.4.17",
+        "vite": "^6.3.5"
+    }
+}

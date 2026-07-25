@@ -1,0 +1,76 @@
+<?php
+
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AboutController;
+use App\Http\Controllers\ServicesController;
+use App\Http\Controllers\ProductsController;
+use App\Http\Controllers\PricingController;
+use App\Http\Controllers\CaseStudiesController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CareersController;
+use App\Http\Controllers\FaqController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\PageController;
+use App\Models\NewsletterSubscriber;
+use App\Http\Controllers\Auth\AuthController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/about', [AboutController::class, 'index'])->name('about');
+
+Route::get('/services', [ServicesController::class, 'index'])->name('services.index');
+Route::get('/services/{slug}', [ServicesController::class, 'show'])->name('services.show');
+
+Route::get('/products', [ProductsController::class, 'index'])->name('products.index');
+Route::get('/products/{slug}', [ProductsController::class, 'show'])->name('products.show');
+
+Route::get('/pricing', [PricingController::class, 'index'])->name('pricing.index');
+
+Route::get('/case-studies', [CaseStudiesController::class, 'index'])->name('case-studies.index');
+Route::get('/case-studies/{slug}', [CaseStudiesController::class, 'show'])->name('case-studies.show');
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
+Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
+Route::get('/careers/{slug}', [CareersController::class, 'show'])->name('careers.show');
+Route::post('/careers/{slug}/apply', [CareersController::class, 'apply'])->name('careers.apply');
+
+Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
+
+Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+
+Route::get('/privacy-policy', fn () => view('privacy-policy'))->name('privacy-policy');
+Route::get('/terms', fn () => view('terms'))->name('terms');
+
+Route::post('/newsletter', function (Request $request) {
+    $request->validate([
+        'email' => 'required|email|max:255|unique:newsletter_subscribers,email',
+        'name' => 'nullable|string|max:255',
+    ]);
+
+    NewsletterSubscriber::create([
+        'email' => $request->email,
+        'name' => $request->name,
+        'subscribed_at' => now(),
+    ]);
+
+    return redirect()->back()->with('success', 'Thank you for subscribing!');
+})->name('newsletter.subscribe');
+
+Route::get('/newsletter/thank-you', fn () => view('newsletter.thank-you'))->name('newsletter.thank-you');
+
+Route::get('/search', function (Request $request) {
+    $query = $request->input('q');
+    return view('search', compact('query'));
+})->name('search');
+
+Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
+Route::get('/rss', [\App\Http\Controllers\RssController::class, 'index'])->name('rss');
