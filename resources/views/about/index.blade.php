@@ -77,7 +77,7 @@
                 <div class="text-center group" data-animate>
                     <div class="w-32 h-32 rounded-full overflow-hidden mx-auto mb-4 bg-gradient-to-br from-nexus-cyan to-nexus-orange p-0.5">
                         @if($member->avatar)
-                            <img src="{{ $member->avatar }}" alt="{{ $member->name }}" class="w-full h-full rounded-full object-cover" loading="lazy">
+                            <x-lazy-image :src="$member->avatar" :alt="$member->name" class="w-full h-full rounded-full object-cover" />
                         @else
                             <div class="w-full h-full rounded-full bg-white dark:bg-nexus-navy-900 flex items-center justify-center">
                                 <span class="text-3xl font-bold gradient-text">{{ strtoupper(substr($member->name, 0, 1)) }}</span>

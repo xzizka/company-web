@@ -97,4 +97,24 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.5 });
         statsObserver.observe(statsSection);
     }
+
+    // Lazy Image Loading with IntersectionObserver
+    const lazyImages = document.querySelectorAll('.lazy-image[data-src]');
+    if (lazyImages.length > 0) {
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.classList.add('loaded');
+                    img.removeAttribute('data-src');
+                    imageObserver.unobserve(img);
+                }
+            });
+        }, {
+            rootMargin: '100px 0px'
+        });
+
+        lazyImages.forEach(img => imageObserver.observe(img));
+    }
 });

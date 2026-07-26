@@ -236,3 +236,56 @@ body {
     .no-print { display: none !important; }
     body { background: white !important; color: black !important; }
 }
+
+/* Mobile-First Responsive Utilities */
+@media (max-width: 640px) {
+    .hero-title {
+        @apply text-4xl;
+    }
+    .hero-subtitle {
+        @apply text-base;
+    }
+    .section-padding {
+        @apply py-12;
+    }
+}
+
+/* Touch-friendly targets */
+@media (pointer: coarse) {
+    button, a, input[type="submit"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* Safe area for notched phones */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Scrollbar styling for admin */
+.admin-content::-webkit-scrollbar {
+    width: 6px;
+}
+.admin-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+.admin-content::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+.dark .admin-content::-webkit-scrollbar-thumb {
+    background: #334155;
+}
+
+/* Lazy Image Loading */
+.lazy-image {
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+.lazy-image.loaded,
+.lazy-image[src]:not([data-src]) {
+    opacity: 1;
+}

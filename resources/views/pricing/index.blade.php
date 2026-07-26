@@ -13,8 +13,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-12">
             <div class="inline-flex items-center bg-gray-100 rounded-xl p-1">
-                <button @click="annual = true" :class="annual ? 'bg-white shadow-sm text-nexus-navy-950' : 'text-nexus-navy-500'" class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-all">Annual <span class="text-nexus-cyan ml-1">Save 20%</span></button>
-                <button @click="annual = false" :class="!annual ? 'bg-white shadow-sm text-nexus-navy-950' : 'text-nexus-navy-500'" class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-all">Monthly</button>
+                <button @click="annual = true" :class="annual ? 'bg-white shadow-sm text-nexus-navy-950' : 'text-nexus-navy-500'" class="px-4 sm:px-6 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold transition-all">Annual <span class="text-nexus-cyan ml-1 hidden sm:inline">Save 20%</span><span class="text-nexus-cyan ml-1 sm:hidden">-20%</span></button>
+                <button @click="annual = false" :class="!annual ? 'bg-white shadow-sm text-nexus-navy-950' : 'text-nexus-navy-500'" class="px-4 sm:px-6 py-2.5 min-h-[44px] rounded-lg text-sm font-semibold transition-all">Monthly</button>
             </div>
         </div>
 

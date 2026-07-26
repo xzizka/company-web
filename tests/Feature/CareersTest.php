@@ -12,7 +12,7 @@ class CareersTest extends TestCase
 
     public function test_careers_index_returns_200(): void
     {
-        $response = $this->get('/about/careers');
+        $response = $this->get('/careers');
 
         $response->assertStatus(200);
     }
@@ -21,7 +21,7 @@ class CareersTest extends TestCase
     {
         Career::factory()->count(3)->create();
 
-        $response = $this->get('/about/careers');
+        $response = $this->get('/careers');
 
         $response->assertStatus(200);
     }

@@ -75,7 +75,7 @@
                     </a>
                 </div>
 
-                <button @click="mobileOpen = !mobileOpen" class="lg:hidden p-2 text-nexus-navy-700 dark:text-nexus-navy-200" aria-label="Toggle menu">
+                <button @click="mobileOpen = !mobileOpen" class="lg:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-nexus-navy-700 dark:text-nexus-navy-200" aria-label="Toggle menu">
                     <svg x-show="!mobileOpen" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -98,12 +98,12 @@
                     ['label' => 'Careers', 'href' => route('careers.index')],
                     ['label' => 'Contact', 'href' => route('contact.index')],
                 ] as $item)
-                    <a href="{{ $item['href'] }}" class="block px-3 py-2 text-base font-medium text-nexus-navy-700 hover:text-nexus-cyan hover:bg-nexus-cyan/5 dark:text-nexus-navy-200 dark:hover:text-nexus-cyan rounded-lg transition-colors">
+                    <a href="{{ $item['href'] }}" class="block px-3 py-3 min-h-[44px] flex items-center text-base font-medium text-nexus-navy-700 hover:text-nexus-cyan hover:bg-nexus-cyan/5 dark:text-nexus-navy-200 dark:hover:text-nexus-cyan rounded-lg transition-colors">
                         {{ $item['label'] }}
                     </a>
                 @endforeach
                 <div class="pt-2 pb-1 flex items-center gap-3">
-                    <button @click="darkMode = !darkMode" class="p-2 text-nexus-navy-600 hover:text-nexus-cyan dark:text-nexus-navy-300 dark:hover:text-nexus-cyan rounded-lg">
+                    <button @click="darkMode = !darkMode" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-nexus-navy-600 hover:text-nexus-cyan dark:text-nexus-navy-300 dark:hover:text-nexus-cyan rounded-lg">
                         <svg x-show="!darkMode" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
                         </svg>
@@ -111,7 +111,7 @@
                             <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
                         </svg>
                     </button>
-                    <a href="{{ route('contact.index') }}" class="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-nexus-cyan to-nexus-cyan-600 rounded-lg">
+                    <a href="{{ route('contact.index') }}" class="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-nexus-cyan to-nexus-cyan-600 rounded-lg w-full">
                         Get Started
                     </a>
                 </div>
@@ -186,19 +186,19 @@
                 <div>
                     <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-nexus-cyan mb-4">Stay Updated</h3>
                     <p class="text-nexus-navy-300 text-sm mb-4">Subscribe to our newsletter for the latest in AI infrastructure.</p>
-                    <form class="flex gap-2" action="{{ route('newsletter.subscribe') }}" method="POST">
+                    <form class="flex flex-col sm:flex-row gap-2" action="{{ route('newsletter.subscribe') }}" method="POST">
                         @csrf
-                        <input type="email" name="email" placeholder="your@email.com" class="flex-1 px-3 py-2 bg-nexus-navy-800 border border-nexus-navy-700 rounded-lg text-sm text-white placeholder-nexus-navy-400 focus:outline-none focus:border-nexus-cyan transition-colors" required>
-                        <button type="submit" class="px-4 py-2 bg-nexus-cyan text-nexus-navy-950 font-semibold text-sm rounded-lg hover:bg-nexus-cyan-600 transition-colors">
+                        <input type="email" name="email" placeholder="your@email.com" class="flex-1 px-3 py-2.5 min-h-[44px] bg-nexus-navy-800 border border-nexus-navy-700 rounded-lg text-sm text-white placeholder-nexus-navy-400 focus:outline-none focus:border-nexus-cyan transition-colors" required>
+                        <button type="submit" class="px-4 py-2.5 min-h-[44px] bg-nexus-cyan text-nexus-navy-950 font-semibold text-sm rounded-lg hover:bg-nexus-cyan-600 transition-colors whitespace-nowrap">
                             Subscribe
                         </button>
                     </form>
                 </div>
             </div>
 
-            <div class="border-t border-nexus-navy-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-                <p class="text-nexus-navy-400 text-sm">&copy; {{ date('Y') }} NexusCore Technologies Ltd. All rights reserved. Registered in Ireland.</p>
-                <div class="flex items-center gap-6">
+            <div class="border-t border-nexus-navy-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 pb-safe">
+                <p class="text-nexus-navy-400 text-sm text-center md:text-left">&copy; {{ date('Y') }} NexusCore Technologies Ltd. All rights reserved. Registered in Ireland.</p>
+                <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
                     <a href="{{ route('privacy-policy') }}" class="text-nexus-navy-400 hover:text-nexus-cyan text-sm transition-colors">Privacy Policy</a>
                     <a href="{{ route('terms') }}" class="text-nexus-navy-400 hover:text-nexus-cyan text-sm transition-colors">Terms of Service</a>
                     <a href="{{ route('faq.index') }}" class="text-nexus-navy-400 hover:text-nexus-cyan text-sm transition-colors">FAQ</a>
@@ -207,11 +207,13 @@
         </div>
     </footer>
 
-    <button id="back-to-top" @click="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-8 right-8 z-50 w-12 h-12 bg-nexus-cyan text-nexus-navy-950 rounded-full shadow-lg shadow-nexus-cyan/30 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none hover:bg-nexus-cyan-600 hover:scale-110" aria-label="Back to top">
+    <button id="back-to-top" @click="window.scrollTo({ top: 0, behavior: 'smooth' })" class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 w-12 h-12 bg-nexus-cyan text-nexus-navy-950 rounded-full shadow-lg shadow-nexus-cyan/30 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none hover:bg-nexus-cyan-600 hover:scale-110" aria-label="Back to top">
         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path d="M5 15l7-7 7 7"/>
         </svg>
     </button>
+
+    <x-performance-metrics />
 
     @stack('scripts')
 </body>

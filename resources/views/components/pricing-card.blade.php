@@ -11,7 +11,7 @@
 ])
 
 <div @class([
-    'relative rounded-2xl p-8 transition-all duration-300',
+    'relative rounded-2xl p-6 sm:p-8 transition-all duration-300',
     'bg-white border-2 border-nexus-cyan shadow-glow dark:bg-nexus-navy-900/80 dark:border-nexus-cyan/50' => $highlighted,
     'bg-white border border-gray-200 shadow-nexus dark:bg-nexus-navy-900/50 dark:border-nexus-navy-800 hover:border-nexus-cyan/30' => !$highlighted,
     $class,
@@ -43,13 +43,13 @@
                         <path d="M20 6L9 17l-5-5"/>
                     </svg>
                 </div>
-                <span class="text-nexus-navy-600 dark:text-nexus-navy-300 text-sm">{{ $feature }}</span>
+                <span class="text-nexus-navy-600 dark:text-nexus-navy-300 text-sm leading-snug">{{ $feature }}</span>
             </li>
         @endforeach
     </ul>
 
     <a href="{{ $ctaHref }}" @class([
-        'block w-full text-center py-3 px-6 rounded-xl font-semibold text-sm transition-all duration-200',
+        'block w-full text-center min-h-[44px] py-3 px-6 rounded-xl font-semibold text-sm transition-all duration-200',
         'bg-nexus-cyan text-nexus-navy-950 hover:bg-nexus-cyan-600 shadow-md shadow-nexus-cyan/20' => $highlighted,
         'border-2 border-nexus-navy-200 text-nexus-navy-900 hover:border-nexus-cyan hover:text-nexus-cyan dark:border-nexus-navy-700 dark:text-white dark:hover:border-nexus-cyan' => !$highlighted,
     ])>
