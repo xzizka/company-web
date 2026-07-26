@@ -5,7 +5,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 class="font-display text-3xl sm:text-4xl font-bold text-nexus-navy-950 mb-8">Search Results</h1>
 
-        <form action="{{ route('search') }}" method="GET" class="mb-8">
+        <form action="{{ route('search.index') }}" method="GET" class="mb-8">
             <div class="flex gap-2">
                 <input type="search" name="q" value="{{ request('q') }}" placeholder="Search NexusCore..." class="flex-1 px-5 py-3.5 rounded-xl border border-gray-200 bg-white text-nexus-navy-950 placeholder-nexus-navy-400 focus:outline-none focus:border-nexus-cyan focus:ring-2 focus:ring-nexus-cyan/20 transition-all" autofocus>
                 <button type="submit" class="px-6 py-3.5 bg-nexus-cyan text-nexus-navy-950 font-semibold rounded-xl hover:bg-nexus-cyan-600 transition-all shadow-md shadow-nexus-cyan/20">

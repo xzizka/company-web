@@ -30,7 +30,7 @@
             </a>
         </div>
 
-        <form action="{{ route('search') }}" method="GET" class="max-w-md mx-auto">
+        <form action="{{ route('search.index') }}" method="GET" class="max-w-md mx-auto">
             <div class="flex gap-2">
                 <input type="search" name="q" placeholder="Search our site..." class="flex-1 px-5 py-3.5 rounded-xl border border-gray-200 bg-white text-nexus-navy-950 placeholder-nexus-navy-400 focus:outline-none focus:border-nexus-cyan focus:ring-2 focus:ring-nexus-cyan/20 transition-all">
                 <button type="submit" class="px-6 py-3.5 bg-nexus-navy-950 text-white font-semibold rounded-xl hover:bg-nexus-navy-800 transition-colors">

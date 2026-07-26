@@ -9,7 +9,7 @@ class ServicesController extends Controller
 {
     public function index()
     {
-        $services = Service::active()->ordered()->get();
+        $services = Service::active()->orderBy('sort_order')->get();
         return view('services.index', compact('services'));
     }
 

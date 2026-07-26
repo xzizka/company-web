@@ -9,8 +9,8 @@ class PricingController extends Controller
 {
     public function index()
     {
-        $plans = PricingPlan::active()->ordered()->get();
-        $faqs = Faq::active()->ordered()->get()->groupBy('category');
+        $plans = PricingPlan::active()->orderBy('sort_order')->get();
+        $faqs = Faq::active()->orderBy('sort_order')->get()->groupBy('category');
 
         return view('pricing.index', compact('plans', 'faqs'));
     }

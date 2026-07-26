@@ -10,7 +10,7 @@ class CareersController extends Controller
 {
     public function index()
     {
-        $positions = Career::active()->ordered()->get();
+        $positions = Career::active()->orderBy('sort_order')->get();
         return view('careers.index', compact('positions'));
     }
 

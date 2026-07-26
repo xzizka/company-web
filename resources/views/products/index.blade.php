@@ -22,7 +22,7 @@
                     'pricing' => 'From $2.49/hr',
                     'badge' => 'Popular',
                     'features' => ['Auto-scaling GPU clusters', 'NVIDIA A100 & H100 support', 'Spot & reserved pricing', 'Real-time monitoring'],
-                    'href' => route('solutions.show', 'compute'),
+                    'href' => route('products.show', 'nexuscore-compute'),
                 ],
                 [
                     'name' => 'NexusCore Serve',
@@ -31,7 +31,7 @@
                     'pricing' => 'From $0.001/request',
                     'badge' => 'New',
                     'features' => ['Sub-50ms global latency', 'Automatic model scaling', 'A/B & canary deployments', 'Multi-framework support'],
-                    'href' => route('solutions.show', 'serve'),
+                    'href' => route('products.show', 'nexuscore-serve'),
                 ],
                 [
                     'name' => 'NexusCore Pipelines',
@@ -40,7 +40,7 @@
                     'pricing' => 'From $499/mo',
                     'badge' => null,
                     'features' => ['Visual & code-based builder', 'Built-in experiment tracking', 'Auto model versioning', 'Custom plugin SDK'],
-                    'href' => route('solutions.show', 'pipelines'),
+                    'href' => route('products.show', 'nexuscore-pipelines'),
                 ],
             ] as $product)
                 <div class="group bg-white rounded-2xl border border-gray-100 shadow-nexus overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">

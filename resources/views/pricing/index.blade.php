@@ -19,58 +19,120 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            <x-pricing-card
-                name="Starter"
-                :price="annual ? 49 : 59"
-                description="Perfect for individuals and small teams getting started with AI."
-                :features="[
-                    '4 GPU-hours/month (A100)',
-                    '1 concurrent job',
-                    '5GB model storage',
-                    'Community support',
-                    'Basic monitoring',
-                    'API access',
-                ]"
-                cta="Start Free"
-                cta-href="{{ route('contact.index') }}"
-            />
+            <div x-show="annual" x-cloak>
+                <x-pricing-card
+                    name="Starter"
+                    :price="49"
+                    description="Perfect for individuals and small teams getting started with AI."
+                    :features="[
+                        '4 GPU-hours/month (A100)',
+                        '1 concurrent job',
+                        '5GB model storage',
+                        'Community support',
+                        'Basic monitoring',
+                        'API access',
+                    ]"
+                    cta="Start Free"
+                    cta-href="{{ route('contact.index') }}"
+                />
+            </div>
+            <div x-show="!annual" x-cloak>
+                <x-pricing-card
+                    name="Starter"
+                    :price="59"
+                    description="Perfect for individuals and small teams getting started with AI."
+                    :features="[
+                        '4 GPU-hours/month (A100)',
+                        '1 concurrent job',
+                        '5GB model storage',
+                        'Community support',
+                        'Basic monitoring',
+                        'API access',
+                    ]"
+                    cta="Start Free"
+                    cta-href="{{ route('contact.index') }}"
+                />
+            </div>
 
-            <x-pricing-card
-                name="Professional"
-                :price="annual ? 299 : 379"
-                description="For growing teams building production AI applications."
-                :features="[
-                    '50 GPU-hours/month (A100/H100)',
-                    '5 concurrent jobs',
-                    '100GB model storage',
-                    'Priority email support',
-                    'Advanced monitoring & alerts',
-                    'Custom domains',
-                    'Team collaboration (5 seats)',
-                    'SSO integration',
-                ]"
-                cta="Start Free Trial"
-                cta-href="{{ route('contact.index') }}"
-                :highlighted="true"
-            />
+            <div x-show="annual" x-cloak>
+                <x-pricing-card
+                    name="Professional"
+                    :price="299"
+                    description="For growing teams building production AI applications."
+                    :features="[
+                        '50 GPU-hours/month (A100/H100)',
+                        '5 concurrent jobs',
+                        '100GB model storage',
+                        'Priority email support',
+                        'Advanced monitoring & alerts',
+                        'Custom domains',
+                        'Team collaboration (5 seats)',
+                        'SSO integration',
+                    ]"
+                    cta="Start Free Trial"
+                    cta-href="{{ route('contact.index') }}"
+                    :highlighted="true"
+                />
+            </div>
+            <div x-show="!annual" x-cloak>
+                <x-pricing-card
+                    name="Professional"
+                    :price="379"
+                    description="For growing teams building production AI applications."
+                    :features="[
+                        '50 GPU-hours/month (A100/H100)',
+                        '5 concurrent jobs',
+                        '100GB model storage',
+                        'Priority email support',
+                        'Advanced monitoring & alerts',
+                        'Custom domains',
+                        'Team collaboration (5 seats)',
+                        'SSO integration',
+                    ]"
+                    cta="Start Free Trial"
+                    cta-href="{{ route('contact.index') }}"
+                    :highlighted="true"
+                />
+            </div>
 
-            <x-pricing-card
-                name="Business"
-                :price="annual ? 899 : 1129"
-                description="For teams that need advanced features and dedicated support."
-                :features="[
-                    '200 GPU-hours/month (A100/H100)',
-                    '20 concurrent jobs',
-                    '500GB model storage',
-                    'Dedicated account manager',
-                    'Custom SLA (99.95%+)',
-                    'Advanced RBAC & audit logs',
-                    'Unlimited team seats',
-                    'Phone & video support',
-                ]"
-                cta="Contact Sales"
-                cta-href="{{ route('contact.index') }}"
-            />
+            <div x-show="annual" x-cloak>
+                <x-pricing-card
+                    name="Business"
+                    :price="899"
+                    description="For teams that need advanced features and dedicated support."
+                    :features="[
+                        '200 GPU-hours/month (A100/H100)',
+                        '20 concurrent jobs',
+                        '500GB model storage',
+                        'Dedicated account manager',
+                        'Custom SLA (99.95%+)',
+                        'Advanced RBAC & audit logs',
+                        'Unlimited team seats',
+                        'Phone & video support',
+                    ]"
+                    cta="Contact Sales"
+                    cta-href="{{ route('contact.index') }}"
+                />
+            </div>
+            <div x-show="!annual" x-cloak>
+                <x-pricing-card
+                    name="Business"
+                    :price="1129"
+                    description="For teams that need advanced features and dedicated support."
+                    :features="[
+                        '200 GPU-hours/month (A100/H100)',
+                        '20 concurrent jobs',
+                        '500GB model storage',
+                        'Dedicated account manager',
+                        'Custom SLA (99.95%+)',
+                        'Advanced RBAC & audit logs',
+                        'Unlimited team seats',
+                        'Phone & video support',
+                    ]"
+                    cta="Contact Sales"
+                    cta-href="{{ route('contact.index') }}"
+                />
+            </div>
 
             <x-pricing-card
                 name="Enterprise"

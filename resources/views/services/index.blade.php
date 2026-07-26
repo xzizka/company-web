@@ -36,6 +36,6 @@
     </div>
 </section>
 
-@include('components.cta')
+@include('components.cta-section')
 @include('components.newsletter')
 @endsection

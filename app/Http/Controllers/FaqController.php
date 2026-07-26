@@ -8,7 +8,7 @@ class FaqController extends Controller
 {
     public function index()
     {
-        $faqs = Faq::active()->ordered()->get()->groupBy('category');
+        $faqs = Faq::active()->orderBy('sort_order')->get()->groupBy('category');
         return view('faq.index', compact('faqs'));
     }
 }
