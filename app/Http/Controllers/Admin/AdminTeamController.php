@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\TeamMember;
+use App\Traits\HandlesImageUploads;
 use Illuminate\Http\Request;
 
 class AdminTeamController extends Controller
 {
+    use HandlesImageUploads;
+
     public function index(Request $request)
     {
         $members = TeamMember::query()
@@ -29,13 +32,21 @@ class AdminTeamController extends Controller
             'name' => 'required|string|max:255',
             'role' => 'required|string|max:255',
             'bio' => 'nullable|string|max:1000',
-            'avatar' => 'nullable|string|max:500',
+            'avatar' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'linkedin' => 'nullable|url|max:500',
             'twitter' => 'nullable|url|max:500',
             'email' => 'nullable|email|max:255',
             'sort_order' => 'integer|min:0',
             'is_active' => 'boolean',
         ]);
+
+        if ($request->hasFile('avatar')) {
+            $validated['avatar'] = $this->processUploadedImage(
+                $request->file('avatar'),
+                'team',
+                800
+            );
+        }
 
         TeamMember::create($validated);
 
@@ -59,13 +70,22 @@ class AdminTeamController extends Controller
             'name' => 'required|string|max:255',
             'role' => 'required|string|max:255',
             'bio' => 'nullable|string|max:1000',
-            'avatar' => 'nullable|string|max:500',
+            'avatar' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'linkedin' => 'nullable|url|max:500',
             'twitter' => 'nullable|url|max:500',
             'email' => 'nullable|email|max:255',
             'sort_order' => 'integer|min:0',
             'is_active' => 'boolean',
         ]);
+
+        if ($request->hasFile('avatar')) {
+            $this->deleteUploadedImage($teamMember->avatar);
+            $validated['avatar'] = $this->processUploadedImage(
+                $request->file('avatar'),
+                'team',
+                800
+            );
+        }
 
         $teamMember->update($validated);
 
@@ -75,6 +95,7 @@ class AdminTeamController extends Controller
 
     public function destroy(TeamMember $teamMember)
     {
+        $this->deleteUploadedImage($teamMember->avatar);
         $teamMember->delete();
 
         return redirect()->route('admin.team-members.index')

@@ -7,10 +7,13 @@ use App\Models\BlogArticle;
 use App\Models\Category;
 use App\Models\Author;
 use App\Models\Tag;
+use App\Traits\HandlesImageUploads;
 use Illuminate\Http\Request;
 
 class AdminBlogController extends Controller
 {
+    use HandlesImageUploads;
+
     public function index(Request $request)
     {
         $articles = BlogArticle::with(['category', 'author'])
@@ -40,7 +43,7 @@ class AdminBlogController extends Controller
             'slug' => 'required|string|max:255|unique:blog_articles,slug',
             'content' => 'required|string',
             'excerpt' => 'nullable|string|max:1000',
-            'featured_image' => 'nullable|string|max:500',
+            'featured_image' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'category_id' => 'nullable|exists:categories,id',
             'author_id' => 'nullable|exists:authors,id',
             'meta_title' => 'nullable|string|max:255',
@@ -57,6 +60,13 @@ class AdminBlogController extends Controller
         $tags = $validated['tags'] ?? [];
         unset($validated['tags']);
 
+        if ($request->hasFile('featured_image')) {
+            $validated['featured_image'] = $this->processUploadedImage(
+                $request->file('featured_image'),
+                'blog'
+            );
+        }
+
         if ($request->filled('scheduled_at')) {
             $validated['status'] = 'scheduled';
             $validated['scheduled_at'] = $request->scheduled_at;
@@ -70,7 +80,7 @@ class AdminBlogController extends Controller
             $article->tags()->sync($tags);
         }
 
-        return redirect()->route('admin.blog-articles.index')
+        return redirect()->route('admin.blog.index')
             ->with('success', 'Blog article created successfully.');
     }
 
@@ -98,7 +108,7 @@ class AdminBlogController extends Controller
             'slug' => 'required|string|max:255|unique:blog_articles,slug,' . $article->id,
             'content' => 'required|string',
             'excerpt' => 'nullable|string|max:1000',
-            'featured_image' => 'nullable|string|max:500',
+            'featured_image' => 'nullable|file|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
             'category_id' => 'nullable|exists:categories,id',
             'author_id' => 'nullable|exists:authors,id',
             'meta_title' => 'nullable|string|max:255',
@@ -115,6 +125,14 @@ class AdminBlogController extends Controller
         $tags = $validated['tags'] ?? [];
         unset($validated['tags']);
 
+        if ($request->hasFile('featured_image')) {
+            $this->deleteUploadedImage($article->featured_image);
+            $validated['featured_image'] = $this->processUploadedImage(
+                $request->file('featured_image'),
+                'blog'
+            );
+        }
+
         if ($request->filled('scheduled_at')) {
             $validated['status'] = 'scheduled';
             $validated['scheduled_at'] = $request->scheduled_at;
@@ -125,16 +143,17 @@ class AdminBlogController extends Controller
         $article->update($validated);
         $article->tags()->sync($tags);
 
-        return redirect()->route('admin.blog-articles.index')
+        return redirect()->route('admin.blog.index')
             ->with('success', 'Blog article updated successfully.');
     }
 
     public function destroy(BlogArticle $article)
     {
+        $this->deleteUploadedImage($article->featured_image);
         $article->tags()->detach();
         $article->delete();
 
-        return redirect()->route('admin.blog-articles.index')
+        return redirect()->route('admin.blog.index')
             ->with('success', 'Blog article deleted successfully.');
     }
 
@@ -144,7 +163,7 @@ class AdminBlogController extends Controller
         $article->restore();
         $article->tags()->restore();
 
-        return redirect()->route('admin.blog-articles.index')
+        return redirect()->route('admin.blog.index')
             ->with('success', 'Blog article restored successfully.');
     }
 }

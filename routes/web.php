@@ -21,6 +21,10 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
+// Social OAuth
+Route::get('/auth/{provider}', [\App\Http\Controllers\Auth\SocialAuthController::class, 'redirect'])->name('social.redirect');
+Route::get('/auth/{provider}/callback', [\App\Http\Controllers\Auth\SocialAuthController::class, 'callback'])->name('social.callback');
+
 Route::middleware('auth')->group(function () {
     Route::get('/2fa/enable', [\App\Http\Controllers\TwoFactorController::class, 'showEnableForm'])->name('2fa.enable.form');
     Route::post('/2fa/enable', [\App\Http\Controllers\TwoFactorController::class, 'enable'])->name('2fa.enable');
@@ -71,6 +75,12 @@ Route::post('/newsletter', function (Request $request) {
         'subscribed_at' => now(),
     ]);
 
+    \App\Jobs\SendEmailNotification::dispatch(
+        'newsletter_welcome',
+        $request->email,
+        ['email' => $request->email]
+    )->delay(now()->addSeconds(5));
+
     return redirect()->back()->with('success', 'Thank you for subscribing!');
 })->name('newsletter.subscribe');
 
@@ -85,3 +95,11 @@ Route::get('/robots.txt', function () {
     $robots = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: " . config('seo.site_url', 'https://nexuscore.io') . "/sitemap.xml\n";
     return response($robots, 200)->header('Content-Type', 'text/plain');
 })->name('robots');
+
+Route::post('/locale/{locale}', function (string $locale) {
+    if (!in_array($locale, ['en', 'ga'])) {
+        abort(400);
+    }
+    cookie()->queue(cookie('locale', $locale, 60 * 24 * 365));
+    return redirect()->back();
+})->name('locale.set');

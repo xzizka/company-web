@@ -3,9 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Career;
-use App\Mail\JobApplicationNotification;
+use App\Jobs\SendEmailNotification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 class CareerApplyController extends Controller
 {
@@ -24,12 +23,16 @@ class CareerApplyController extends Controller
             $resumePath = $request->file('resume')->store('applications', 'public');
         }
 
-        Mail::to('hr@nexuscore.io')->queue(new JobApplicationNotification(
-            $validated['name'],
-            $validated['email'],
-            $career->title,
-            $resumePath,
-        ));
+        SendEmailNotification::dispatch(
+            'job_application',
+            'hr@nexuscore.io',
+            [
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'position' => $career->title,
+                'resume_path' => $resumePath,
+            ]
+        )->delay(now()->addSeconds(5));
 
         return redirect()->route('careers.show', $career->slug)
             ->with('success', 'Your application has been submitted. We will review it and get back to you within 5 business days.');

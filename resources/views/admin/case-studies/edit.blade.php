@@ -23,7 +23,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.case-studies.update', $caseStudy) }}" method="POST">
+    <form action="{{ route('admin.case-studies.update', $caseStudy) }}" method="POST" enctype="multipart/form-data">
         @csrf @method('PUT')
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 space-y-6">
@@ -86,14 +86,26 @@
                     <h2 class="text-lg font-semibold text-gray-900">Settings</h2>
                     <div class="grid grid-cols-1 gap-4">
                         <div>
-                            <label for="client_logo" class="block text-sm font-medium text-gray-700 mb-1">Client Logo URL</label>
-                            <input type="url" name="client_logo" id="client_logo" value="{{ old('client_logo', $caseStudy->client_logo) }}"
-                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <label for="client_logo" class="block text-sm font-medium text-gray-700 mb-1">Client Logo</label>
+                            @if($caseStudy->client_logo)
+                                <div class="mb-2">
+                                    <img src="{{ asset('storage/' . $caseStudy->client_logo) }}" alt="Current logo" class="h-12 object-contain">
+                                    <p class="text-xs text-gray-500 mt-1">Current logo. Upload new to replace.</p>
+                                </div>
+                            @endif
+                            <input type="file" name="client_logo" id="client_logo" accept="image/*"
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
                         </div>
                         <div>
-                            <label for="featured_image" class="block text-sm font-medium text-gray-700 mb-1">Featured Image URL</label>
-                            <input type="url" name="featured_image" id="featured_image" value="{{ old('featured_image', $caseStudy->featured_image) }}"
-                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <label for="featured_image" class="block text-sm font-medium text-gray-700 mb-1">Featured Image</label>
+                            @if($caseStudy->featured_image)
+                                <div class="mb-2">
+                                    <img src="{{ asset('storage/' . $caseStudy->featured_image) }}" alt="Current image" class="w-32 h-20 object-cover rounded-lg border">
+                                    <p class="text-xs text-gray-500 mt-1">Current image. Upload new to replace.</p>
+                                </div>
+                            @endif
+                            <input type="file" name="featured_image" id="featured_image" accept="image/*"
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
                         </div>
                         <div>
                             <label for="project_url" class="block text-sm font-medium text-gray-700 mb-1">Project URL</label>

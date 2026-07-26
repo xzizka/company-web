@@ -23,7 +23,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.team.update', $member) }}" method="POST">
+    <form action="{{ route('admin.team.update', $member) }}" method="POST" enctype="multipart/form-data">
         @csrf @method('PUT')
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div class="lg:col-span-2 space-y-6">
@@ -75,9 +75,16 @@
                         </div>
                     </div>
                     <div>
-                        <label for="avatar" class="block text-sm font-medium text-gray-700 mb-1">Avatar URL</label>
-                        <input type="url" name="avatar" id="avatar" value="{{ old('avatar', $member->avatar) }}"
-                            class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <label for="avatar" class="block text-sm font-medium text-gray-700 mb-1">Avatar Photo</label>
+                        @if($member->avatar)
+                            <div class="mb-2">
+                                <img src="{{ asset('storage/' . $member->avatar) }}" alt="Current avatar" class="w-16 h-16 rounded-full object-cover border">
+                                <p class="text-xs text-gray-500 mt-1">Current avatar. Upload new to replace.</p>
+                            </div>
+                        @endif
+                        <input type="file" name="avatar" id="avatar" accept="image/*"
+                            class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                        <p class="text-xs text-gray-500 mt-1">JPEG, PNG, or WebP. Max 5MB.</p>
                     </div>
                     <div>
                         <label for="skills" class="block text-sm font-medium text-gray-700 mb-1">Skills (comma-separated)</label>

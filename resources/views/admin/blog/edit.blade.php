@@ -30,7 +30,7 @@
         </div>
     @endif
 
-    <form action="{{ route('admin.blog.update', $post) }}" method="POST">
+    <form action="{{ route('admin.blog.update', $post) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -131,10 +131,16 @@
                             </select>
                         </div>
                         <div>
-                            <label for="featured_image" class="block text-sm font-medium text-gray-700 mb-1">Featured Image URL</label>
-                            <input type="url" name="featured_image" id="featured_image" value="{{ old('featured_image', $post->featured_image) }}"
-                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
-                                placeholder="https://example.com/image.jpg">
+                            <label for="featured_image" class="block text-sm font-medium text-gray-700 mb-1">Featured Image</label>
+                            @if($post->featured_image)
+                                <div class="mb-2">
+                                    <img src="{{ asset('storage/' . $post->featured_image) }}" alt="Current image" class="w-32 h-20 object-cover rounded-lg border">
+                                    <p class="text-xs text-gray-500 mt-1">Current image. Upload new to replace.</p>
+                                </div>
+                            @endif
+                            <input type="file" name="featured_image" id="featured_image" accept="image/*"
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                            <p class="text-xs text-gray-500 mt-1">JPEG, PNG, GIF, or WebP. Max 5MB.</p>
                         </div>
                     </div>
                 </div>

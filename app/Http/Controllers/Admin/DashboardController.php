@@ -9,11 +9,16 @@ use App\Models\Service;
 use App\Models\ContactMessage;
 use App\Models\Customer;
 use App\Models\Testimonial;
+use App\Models\PageView;
 
 class DashboardController extends Controller
 {
     public function index()
     {
+        $totalViewsToday = PageView::whereDate('created_at', today())->count();
+        $totalViewsMonth = PageView::where('created_at', '>=', now()->startOfMonth())->count();
+        $uniqueVisitorsToday = PageView::whereDate('created_at', today())->where('is_unique', true)->count();
+
         return view('admin.dashboard', [
             'totalPosts' => BlogArticle::count(),
             'publishedPosts' => BlogArticle::where('status', 'published')->count(),
@@ -25,6 +30,9 @@ class DashboardController extends Controller
             'totalTestimonials' => Testimonial::count(),
             'recentPosts' => BlogArticle::latest()->take(5)->get(),
             'recentMessages' => ContactMessage::latest()->take(5)->get(),
+            'totalViewsToday' => $totalViewsToday,
+            'totalViewsMonth' => $totalViewsMonth,
+            'uniqueVisitorsToday' => $uniqueVisitorsToday,
         ]);
     }
 }
