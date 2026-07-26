@@ -1,299 +1,252 @@
 @extends('layouts.app')
 
 @section('content')
-<x-hero
-    badge="Trusted by 500+ Companies Globally"
-    title="Intelligent Infrastructure for the <span class='gradient-text'>AI Era</span>"
-    description="Deploy, scale, and manage your AI workloads with confidence. NexusCore provides enterprise-grade cloud infrastructure purpose-built for machine learning and artificial intelligence."
-    primary-text="Start Building Free"
-    primary-href="{{ route('contact.index') }}"
-    secondary-text="Book a Demo"
-    secondary-href="{{ route('contact.index') }}"
-    :stats="[
-        ['value' => '99.99%', 'label' => 'Uptime SLA'],
-        ['value' => '50+', 'label' => 'Countries Served'],
-        ['value' => '500+', 'label' => 'Enterprise Clients'],
-        ['value'] => '10M+', 'label' => 'API Calls Daily'],
-    ]"
-/>
+{{-- Hero Section --}}
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden bg-nexus-navy-950">
+    <div class="absolute inset-0 mesh-gradient opacity-60"></div>
+    <div class="absolute inset-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-nexus-cyan/10 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-nexus-orange/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s"></div>
+    </div>
 
-<section class="py-16 lg:py-24 bg-gray-50 dark:bg-nexus-navy-950/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-header
-            badge="Our Platform"
-            title="Everything You Need to Scale AI"
-            description="From GPU clusters to model serving, we provide the complete infrastructure stack for artificial intelligence workloads."
-        />
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-nexus-cyan/10 border border-nexus-cyan/20 text-nexus-cyan text-sm font-medium mb-8 animate-fade-in-up" role="status">
+            <span class="w-2 h-2 bg-nexus-cyan rounded-full animate-pulse"></span>
+            Trusted by 500+ Companies Globally
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-16">
+        <h1 class="font-display text-5xl sm:text-6xl lg:text-8xl font-bold text-white mb-6 animate-fade-in-up" style="animation-delay: 0.1s">
+            Intelligent Infrastructure<br>
+            for the <span class="gradient-text">AI Era</span>
+        </h1>
+
+        <p class="text-xl sm:text-2xl text-nexus-navy-300 max-w-3xl mx-auto mb-10 animate-fade-in-up" style="animation-delay: 0.2s">
+            Deploy, scale, and manage your AI workloads with confidence. Enterprise-grade cloud infrastructure purpose-built for machine learning and artificial intelligence.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 animate-fade-in-up" style="animation-delay: 0.3s">
+            <a href="{{ route('contact.index') }}" class="inline-flex items-center px-8 py-4 bg-nexus-cyan text-nexus-navy-950 font-semibold rounded-xl hover:bg-nexus-cyan-600 transition-all shadow-lg shadow-nexus-cyan/30 hover:shadow-xl hover:shadow-nexus-cyan/40 text-lg">
+                Start Building Free
+                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                </svg>
+            </a>
+            <a href="{{ route('products.index') }}" class="inline-flex items-center px-8 py-4 border-2 border-nexus-navy-600 text-white font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all text-lg">
+                Book a Demo
+            </a>
+        </div>
+
+        {{-- Stats --}}
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto animate-fade-in-up" style="animation-delay: 0.4s" data-animate-stats>
             @foreach([
-                ['title' => 'AI Compute Engine', 'description' => 'Access thousands of NVIDIA GPUs on-demand. Scale from a single A100 to massive H100 clusters in minutes.', 'icon' => '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>'],
-                ['title' => 'Cloud Platform', 'description' => 'Full-featured cloud environment with managed Kubernetes, databases, and networking built for AI.', 'icon' => '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/></svg>'],
-                ['title' => 'ML Pipeline', 'description' => 'Automated machine learning pipelines from data ingestion through training to production deployment.', 'icon' => '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'],
-                ['title' => 'Edge Network', 'description' => 'Deploy AI models to 200+ edge locations worldwide for ultra-low latency inference at the edge.', 'icon' => '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>'],
-                ['title' => 'Data Pipeline', 'description' => 'High-throughput data processing with real-time streaming, transformation, and feature engineering.', 'icon' => '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>'],
-                ['title' => 'Security Suite', 'description' => 'Enterprise security with SOC2 compliance, encryption at rest and in transit, and RBAC controls.', 'icon' => '<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'],
-            ] as $feature)
-                <x-card title="{{ $feature['title'] }}" description="{{ $feature['description'] }}" icon="{!! $feature['icon'] !!}" />
+                ['value' => '99.99%', 'label' => 'Uptime SLA'],
+                ['value' => '500+', 'label' => 'Enterprise Clients'],
+                ['value' => '10M+', 'label' => 'API Calls Daily'],
+                ['value' => '50+', 'label' => 'Countries Served'],
+            ] as $stat)
+                <div class="text-center">
+                    <div class="text-3xl sm:text-4xl font-display font-bold text-white mb-1">{{ $stat['value'] }}</div>
+                    <div class="text-sm text-nexus-navy-400">{{ $stat['label'] }}</div>
+                </div>
             @endforeach
         </div>
     </div>
+
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <svg class="w-6 h-6 text-nexus-navy-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+        </svg>
+    </div>
 </section>
 
-<section class="py-16 lg:py-24">
+{{-- Services Section --}}
+<section class="py-20 lg:py-28 bg-white dark:bg-nexus-navy-950" data-animate>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-header
-            badge="Featured Products"
-            title="Platform Products"
-            description="Purpose-built tools that accelerate your AI development lifecycle."
-        />
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-nexus-cyan/10 text-nexus-cyan text-sm font-semibold mb-4">Our Platform</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-nexus-navy-950 dark:text-white mb-4">Everything You Need to Scale AI</h2>
+            <p class="text-lg text-nexus-navy-500 dark:text-nexus-navy-300 max-w-2xl mx-auto">From GPU clusters to model serving, we provide the complete infrastructure stack for artificial intelligence workloads.</p>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             @foreach([
-                ['name' => 'NexusCore Compute', 'tagline' => 'On-demand GPU clusters', 'description' => 'Spin up GPU clusters in seconds. From single A100s to multi-node H100 supercomputers, managed and auto-scaling.', 'badge' => 'Popular', 'href' => route('products.index')],
-                ['name' => 'NexusCore Serve', 'tagline' => 'Model inference at scale', 'description' => 'Deploy ML models to production with automatic scaling, A/B testing, and sub-50ms global inference latency.', 'badge' => 'New', 'href' => route('products.index')],
-                ['name' => 'NexusCore Pipelines', 'tagline' => 'End-to-end ML workflows', 'description' => 'Visual and code-based pipeline builder for data processing, training, evaluation, and deployment workflows.', 'badge' => null, 'href' => route('products.index')],
-            ] as $product)
-                <a href="{{ $product['href'] }}" class="group block bg-white rounded-2xl border border-gray-100 shadow-nexus overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div class="aspect-[16/9] bg-gradient-to-br from-nexus-navy-950 via-nexus-navy-800 to-nexus-navy-950 flex items-center justify-center relative overflow-hidden">
-                        <div class="absolute inset-0 mesh-gradient opacity-30"></div>
-                        <div class="relative w-20 h-20 rounded-2xl bg-nexus-cyan/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                            <svg class="w-10 h-10 text-nexus-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                                <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                            </svg>
-                        </div>
+                ['title' => 'AI Compute Engine', 'description' => 'Access thousands of NVIDIA GPUs on-demand. Scale from a single A100 to massive H100 clusters in minutes.', 'icon' => '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/>', 'color' => 'cyan'],
+                ['title' => 'Model Serving', 'description' => 'Deploy ML models with automatic scaling, A/B testing, and version management across multiple regions.', 'icon' => '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>', 'color' => 'orange'],
+                ['title' => 'Data Pipeline', 'description' => 'Build reliable data pipelines with real-time streaming, batch processing, and automated quality checks.', 'icon' => '<path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>', 'color' => 'cyan'],
+                ['title' => 'Edge Computing', 'description' => 'Process data closer to your users with our global edge network spanning 200+ locations worldwide.', 'icon' => '<path d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>', 'color' => 'orange'],
+                ['title' => 'Security Suite', 'description' => 'Enterprise-grade security with encryption, access controls, threat detection, and compliance monitoring.', 'icon' => '<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>', 'color' => 'cyan'],
+                ['title' => 'Monitoring & Observability', 'description' => 'Full-stack observability with metrics, logs, traces, and AI-powered anomaly detection across your infrastructure.', 'icon' => '<path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>', 'color' => 'orange'],
+            ] as $index => $service)
+                <div class="group p-8 rounded-2xl bg-gray-50 dark:bg-nexus-navy-900 border border-gray-100 dark:border-nexus-navy-800 hover:border-nexus-cyan/30 dark:hover:border-nexus-cyan/30 transition-all duration-300 card-hover" data-animate style="animation-delay: {{ $index * 0.1 }}s">
+                    <div class="w-14 h-14 rounded-xl {{ $service['color'] === 'cyan' ? 'bg-nexus-cyan/10 text-nexus-cyan' : 'bg-nexus-orange/10 text-nexus-orange' }} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="{{ $service['icon'] }}"/>
+                        </svg>
                     </div>
-                    <div class="p-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <h3 class="font-display text-xl font-semibold text-nexus-navy-950 group-hover:text-nexus-cyan transition-colors">{{ $product['name'] }}</h3>
-                            @if($product['badge'])
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-nexus-cyan/10 text-nexus-cyan">{{ $product['badge'] }}</span>
-                            @endif
-                        </div>
-                        <p class="text-nexus-cyan text-sm font-medium mb-2">{{ $product['tagline'] }}</p>
-                        <p class="text-nexus-navy-500 text-sm leading-relaxed">{{ $product['description'] }}</p>
-                    </div>
-                </a>
+                    <h3 class="font-display text-xl font-bold text-nexus-navy-950 dark:text-white mb-3">{{ $service['title'] }}</h3>
+                    <p class="text-nexus-navy-500 dark:text-nexus-navy-300 leading-relaxed">{{ $service['description'] }}</p>
+                </div>
             @endforeach
         </div>
 
         <div class="text-center mt-12">
-            <a href="{{ route('products.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 text-nexus-navy-900 font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
-                View All Products
+            <a href="{{ route('services.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 dark:border-nexus-navy-700 text-nexus-navy-900 dark:text-white font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
+                View All Services
                 <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
             </a>
         </div>
     </div>
 </section>
 
-<section class="py-16 lg:py-24 bg-gray-50 dark:bg-nexus-navy-950/50">
+{{-- Products Section --}}
+<section class="py-20 lg:py-28 bg-gray-50 dark:bg-nexus-navy-900" data-animate>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-header
-            badge="Testimonials"
-            title="Loved by Engineering Teams"
-            description="See what developers and CTOs say about building on NexusCore."
-        />
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-nexus-orange/10 text-nexus-orange text-sm font-semibold mb-4">Products</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-nexus-navy-950 dark:text-white mb-4">Platform Products</h2>
+            <p class="text-lg text-nexus-navy-500 dark:text-nexus-navy-300 max-w-2xl mx-auto">Three powerful platforms designed to work together seamlessly.</p>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            @foreach([
-                ['quote' => 'NexusCore cut our ML training time by 73%. The auto-scaling GPU clusters are genuinely revolutionary for our team.', 'author' => 'Sarah Chen', 'role' => 'Head of AI', 'company' => 'FinTech Corp', 'rating' => 5],
-                ['quote' => 'We migrated from AWS SageMaker and saw a 40% cost reduction with better performance. The developer experience is unmatched.', 'author' => 'Marcus Johnson', 'role' => 'CTO', 'company' => 'DataVerse', 'rating' => 5],
-                ['quote' => 'The edge inference network lets us serve models in under 50ms globally. That changed everything for our real-time product.', 'author' => 'Elena Kowalski', 'role' => 'VP Engineering', 'company' => 'EdgeAI Systems', 'rating' => 5],
-            ] as $testimonial)
+        @if(isset($products) && count($products) > 0)
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                @foreach($products as $product)
+                    <div class="bg-white dark:bg-nexus-navy-950 rounded-2xl p-8 border border-gray-100 dark:border-nexus-navy-800 card-hover" data-animate>
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-nexus-cyan to-nexus-orange flex items-center justify-center mb-6">
+                            <svg class="w-7 h-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nexus-navy-950 dark:text-white mb-2">{{ $product->name }}</h3>
+                        @if($product->tagline)
+                            <p class="text-nexus-navy-500 dark:text-nexus-navy-300 mb-4">{{ $product->tagline }}</p>
+                        @endif
+                        @if($product->pricing_tier)
+                            <span class="inline-block px-3 py-1 rounded-full bg-nexus-cyan/10 text-nexus-cyan text-xs font-semibold mb-4">{{ ucfirst($product->pricing_tier) }}</span>
+                        @endif
+                        <a href="{{ route('products.show', $product->slug) }}" class="inline-flex items-center text-nexus-cyan font-semibold hover:underline">
+                            Learn more
+                            <svg class="w-4 h-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </div>
+</section>
+
+{{-- Testimonials --}}
+@if(isset($testimonials) && count($testimonials) > 0)
+<section class="py-20 lg:py-28 bg-white dark:bg-nexus-navy-950" data-animate>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-nexus-cyan/10 text-nexus-cyan text-sm font-semibold mb-4">Testimonials</span>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-nexus-navy-950 dark:text-white mb-4">Loved by Industry Leaders</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            @foreach($testimonials as $testimonial)
                 <x-testimonial-card
-                    quote="{{ $testimonial['quote'] }}"
-                    author="{{ $testimonial['author'] }}"
-                    role="{{ $testimonial['role'] }}"
-                    company="{{ $testimonial['company'] }}"
-                    rating="{{ $testimonial['rating'] }}"
+                    :name="$testimonial->name"
+                    :position="$testimonial->position ?? ''"
+                    :company="$testimonial->company ?? ''"
+                    :content="$testimonial->content"
+                    :rating="$testimonial->rating"
+                    :avatar="$testimonial->avatar"
                 />
             @endforeach
         </div>
     </div>
 </section>
+@endif
 
-<section class="py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-header
-            badge="Trusted Worldwide"
-            title="Powering AI Innovation Across Industries"
-            description="From startups to Fortune 500 companies, NexusCore delivers the infrastructure that powers the next generation of AI applications."
-        />
-
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 mt-16 opacity-40">
-            @foreach(['Stripe', 'Shopify', 'Notion', 'Vercel', 'Linear', 'Figma'] as $client)
-                <div class="flex items-center justify-center h-12">
-                    <span class="font-display text-xl font-bold text-nexus-navy-400 dark:text-nexus-navy-600">{{ $client }}</span>
+{{-- Customers / Logos --}}
+@if(isset($customers) && count($customers) > 0)
+<section class="py-16 bg-gray-50 dark:bg-nexus-navy-900" data-animate>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-sm font-semibold text-nexus-navy-400 uppercase tracking-wider mb-8">Trusted by leading companies worldwide</p>
+        <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+            @foreach($customers as $customer)
+                <div class="text-nexus-navy-300 dark:text-nexus-navy-600 hover:text-nexus-navy-500 dark:hover:text-nexus-navy-400 transition-colors">
+                    <span class="text-lg font-bold">{{ $customer->name }}</span>
                 </div>
             @endforeach
         </div>
     </div>
 </section>
+@endif
 
-<section class="py-20 lg:py-28 bg-gradient-to-br from-nexus-cyan/5 to-nexus-orange/5">
+{{-- CTA Section --}}
+<section class="py-20 lg:py-28 bg-nexus-navy-950 relative overflow-hidden">
+    <div class="absolute inset-0 mesh-gradient opacity-40"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-6">Ready to Transform Your AI Infrastructure?</h2>
+        <p class="text-xl text-nexus-navy-300 mb-10">Join 500+ companies deploying AI workloads on NexusCore. Start for free, scale without limits.</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="{{ route('contact.index') }}" class="inline-flex items-center px-8 py-4 bg-nexus-cyan text-nexus-navy-950 font-semibold rounded-xl hover:bg-nexus-cyan-600 transition-all shadow-lg shadow-nexus-cyan/30 text-lg">
+                Get Started Free
+            </a>
+            <a href="{{ route('pricing.index') }}" class="inline-flex items-center px-8 py-4 border-2 border-nexus-navy-600 text-white font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all text-lg">
+                View Pricing
+            </a>
+        </div>
+    </div>
+</section>
+
+{{-- Latest Blog Posts --}}
+@if(isset($blogPosts) && count($blogPosts) > 0)
+<section class="py-20 lg:py-28 bg-white dark:bg-nexus-navy-950" data-animate>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="flex items-center justify-between mb-12">
             <div>
-                <span class="inline-flex items-center px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-nexus-cyan/10 text-nexus-cyan border border-nexus-cyan/20 mb-6">Stay Updated</span>
-                <h2 class="font-display text-3xl sm:text-4xl font-bold text-nexus-navy-950 mb-4">Get the Latest AI Infrastructure Insights</h2>
-                <p class="text-nexus-navy-600 text-lg leading-relaxed mb-8">Join 15,000+ engineers and CTOs who receive our weekly newsletter with technical deep-dives, product updates, and industry analysis.</p>
-
-                <form class="flex flex-col sm:flex-row gap-3" action="{{ route('newsletter.subscribe') }}" method="POST" x-data="{ submitting: false }" @submit="submitting = true">
-                    @csrf
-                    <input type="email" name="email" placeholder="Enter your email" required class="flex-1 px-5 py-3.5 rounded-xl border border-gray-200 bg-white text-nexus-navy-950 placeholder-nexus-navy-400 focus:outline-none focus:border-nexus-cyan focus:ring-2 focus:ring-nexus-cyan/20 transition-all">
-                    <button type="submit" :disabled="submitting" class="px-8 py-3.5 bg-nexus-cyan text-nexus-navy-950 font-semibold rounded-xl hover:bg-nexus-cyan-600 transition-all shadow-lg shadow-nexus-cyan/20 hover:shadow-xl hover:shadow-nexus-cyan/30 disabled:opacity-50 whitespace-nowrap">
-                        <span x-show="!submitting">Subscribe Free</span>
-                        <span x-show="submitting" x-cloak>Subscribing...</span>
-                    </button>
-                </form>
-                <p class="text-nexus-navy-400 text-xs mt-3">No spam. Unsubscribe anytime. Read by teams at Google, Meta, and Amazon.</p>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-nexus-cyan/10 text-nexus-cyan text-sm font-semibold mb-4">Blog</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-nexus-navy-950 dark:text-white">Latest Insights</h2>
             </div>
-
-            <div class="hidden lg:block">
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="space-y-4">
-                        <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-cyan/10 flex items-center justify-center mb-3" aria-hidden="true">
-                                <svg class="w-5 h-5 text-nexus-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
-                            </div>
-                            <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Technical Deep-Dives</h4>
-                            <p class="text-nexus-navy-500 text-xs">Architecture decisions and performance optimizations</p>
-                        </div>
-                        <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-orange/10 flex items-center justify-center mb-3" aria-hidden="true">
-                                <svg class="w-5 h-5 text-nexus-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                            </div>
-                            <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Product Updates</h4>
-                            <p class="text-nexus-navy-500 text-xs">New features and improvements before anyone else</p>
-                        </div>
-                    </div>
-                    <div class="space-y-4 mt-8">
-                        <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-cyan/10 flex items-center justify-center mb-3" aria-hidden="true">
-                                <svg class="w-5 h-5 text-nexus-cyan" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
-                            </div>
-                            <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Industry Analysis</h4>
-                            <p class="text-nexus-navy-500 text-xs">Trends shaping the future of AI infrastructure</p>
-                        </div>
-                        <div class="bg-white rounded-2xl p-6 shadow-nexus border border-gray-100">
-                            <div class="w-10 h-10 rounded-lg bg-nexus-orange/10 flex items-center justify-center mb-3" aria-hidden="true">
-                                <svg class="w-5 h-5 text-nexus-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                            </div>
-                            <h4 class="font-display font-semibold text-nexus-navy-950 text-sm mb-1">Case Studies</h4>
-                            <p class="text-nexus-navy-500 text-xs">How teams achieve results with NexusCore</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-header
-            badge="Blog"
-            title="Latest from Our Engineers"
-            description="Technical insights, product updates, and industry analysis from the NexusCore team."
-        />
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
-            @foreach([
-                ['title' => 'How We Built Auto-Scaling GPU Clusters for 10,000+ Concurrent Jobs', 'excerpt' => 'A deep-dive into the architecture behind our auto-scaling GPU infrastructure that handles thousands of concurrent training jobs.', 'category' => 'Engineering', 'date' => 'Jan 15, 2025', 'readTime' => '8 min read', 'author' => 'Dr. James Murphy', 'href' => route('blog.show', 'auto-scaling-gpu-clusters')],
-                ['title' => 'Benchmarking H100 vs A100 for Large Language Model Training', 'excerpt' => 'We ran extensive benchmarks comparing NVIDIA H100 and A100 GPUs across different LLM training scenarios.', 'category' => 'Research', 'date' => 'Jan 8, 2025', 'readTime' => '12 min read', 'author' => 'Sarah Chen', 'href' => route('blog.show', 'h100-vs-a100-benchmarks')],
-                ['title' => 'Edge Inference: Serving Models in Under 50ms Globally', 'excerpt' => 'How our edge network distributes ML models across 200+ locations for real-time inference at the speed of light.', 'category' => 'Infrastructure', 'date' => 'Jan 2, 2025', 'readTime' => '6 min read', 'author' => 'Marcus Johnson', 'href' => route('blog.show', 'edge-inference-50ms')],
-            ] as $post)
-                <x-blog-card
-                    title="{{ $post['title'] }}"
-                    excerpt="{{ $post['excerpt'] }}"
-                    category="{{ $post['category'] }}"
-                    date="{{ $post['date'] }}"
-                    read-time="{{ $post['readTime'] }}"
-                    author="{{ $post['author'] }}"
-                    href="{{ $post['href'] }}"
-                />
-            @endforeach
-        </div>
-
-        <div class="text-center mt-12">
-            <a href="{{ route('blog.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 text-nexus-navy-900 font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
-                View All Posts
-                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
+            <a href="{{ route('blog.index') }}" class="hidden sm:inline-flex items-center text-nexus-cyan font-semibold hover:underline">
+                View all posts
+                <svg class="w-5 h-5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                 </svg>
             </a>
         </div>
-    </div>
-</section>
 
-<section class="py-16 lg:py-24 bg-gray-50 dark:bg-nexus-navy-950/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <x-section-header
-            badge="Case Studies"
-            title="Real Results from Real Teams"
-            description="See how companies across industries leverage NexusCore to power their AI initiatives."
-        />
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
-            @foreach([
-                [
-                    'title' => 'FinTech Corp Reduces ML Training Time by 73%',
-                    'client' => 'FinTech Corp',
-                    'industry' => 'Financial Services',
-                    'excerpt' => 'How a leading fintech company leveraged NexusCore auto-scaling GPU clusters to dramatically reduce model training time and infrastructure costs.',
-                    'results' => '73% faster training, 40% cost reduction',
-                    'href' => route('case-studies.show', 'fintech-corp-training'),
-                ],
-                [
-                    'title' => 'EdgeAI Systems Achieves Sub-50ms Global Inference',
-                    'client' => 'EdgeAI Systems',
-                    'industry' => 'Technology',
-                    'excerpt' => 'EdgeAI deployed their computer vision models across NexusCore edge network, achieving ultra-low latency inference in 50+ countries.',
-                    'results' => '50ms latency, 50+ countries',
-                    'href' => route('case-studies.show', 'edgeai-global-inference'),
-                ],
-            ] as $case)
-                <a href="{{ $case['href'] }}" class="group block bg-white rounded-2xl border border-gray-100 shadow-nexus overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                    <div class="aspect-[16/9] bg-gradient-to-br from-nexus-navy-950 via-nexus-navy-800 to-nexus-navy-950 flex items-center justify-center relative overflow-hidden">
-                        <div class="absolute inset-0 mesh-gradient opacity-30"></div>
-                        <div class="relative text-center">
-                            <span class="text-nexus-cyan text-sm font-semibold tracking-wide uppercase">{{ $case['industry'] }}</span>
-                            <h3 class="font-display text-xl font-bold text-white mt-2">{{ $case['client'] }}</h3>
-                        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            @foreach($blogPosts as $post)
+                <article class="group" data-animate>
+                    <div class="aspect-video rounded-xl bg-gradient-to-br from-nexus-navy-200 to-nexus-navy-300 dark:from-nexus-navy-700 dark:to-nexus-navy-800 mb-4 overflow-hidden">
+                        @if($post->featured_image)
+                            <img src="{{ $post->featured_image }}" alt="{{ $post->title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        @else
+                            <div class="w-full h-full flex items-center justify-center">
+                                <svg class="w-12 h-12 text-nexus-navy-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/>
+                                </svg>
+                            </div>
+                        @endif
                     </div>
-                    <div class="p-6">
-                        <h3 class="font-display text-lg font-semibold text-nexus-navy-950 group-hover:text-nexus-cyan transition-colors mb-2">{{ $case['title'] }}</h3>
-                        <p class="text-nexus-navy-500 text-sm leading-relaxed mb-4">{{ $case['excerpt'] }}</p>
-                        <div class="flex items-center gap-2 text-nexus-cyan text-sm font-semibold">
-                            {{ $case['results'] }}
-                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M5 12h14M12 5l7 7-7 7"/>
-                            </svg>
-                        </div>
+                    @if($post->category)
+                        <span class="inline-block px-3 py-1 rounded-full bg-nexus-cyan/10 text-nexus-cyan text-xs font-semibold mb-3">{{ $post->category->name }}</span>
+                    @endif
+                    <h3 class="font-display text-xl font-bold text-nexus-navy-950 dark:text-white mb-2 group-hover:text-nexus-cyan transition-colors">
+                        <a href="{{ route('blog.show', $post->slug) }}">{{ $post->title }}</a>
+                    </h3>
+                    @if($post->excerpt)
+                        <p class="text-nexus-navy-500 dark:text-nexus-navy-300 text-sm line-clamp-2 mb-3">{{ $post->excerpt }}</p>
+                    @endif
+                    <div class="flex items-center gap-3 text-sm text-nexus-navy-400">
+                        @if($post->author)
+                            <span>{{ $post->author->name }}</span>
+                            <span aria-hidden="true">&middot;</span>
+                        @endif
+                        <time datetime="{{ $post->published_at?->format('Y-m-d') }}">{{ $post->published_at?->format('M j, Y') }}</time>
                     </div>
-                </a>
+                </article>
             @endforeach
         </div>
-
-        <div class="text-center mt-12">
-            <a href="{{ route('case-studies.index') }}" class="inline-flex items-center px-6 py-3 border-2 border-nexus-navy-200 text-nexus-navy-900 font-semibold rounded-xl hover:border-nexus-cyan hover:text-nexus-cyan transition-all">
-                View All Case Studies
-                <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-            </a>
-        </div>
     </div>
 </section>
-
-<x-cta-section
-    title="Ready to Scale Your AI Infrastructure?"
-    description="Join 500+ companies already running their AI workloads on NexusCore. Start free, scale infinitely."
-    button-text="Start Building Free"
-    button-href="{{ route('contact.index') }}"
-    secondary-text="View Pricing"
-    secondary-href="{{ route('pricing.index') }}"
-/>
+@endif
 @endsection
