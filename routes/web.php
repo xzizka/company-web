@@ -10,6 +10,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CareersController;
 use App\Http\Controllers\FaqController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\SearchController;
 use App\Http\Controllers\PageController;
 use App\Models\NewsletterSubscriber;
 use App\Http\Controllers\Auth\AuthController;
@@ -19,6 +20,14 @@ use Illuminate\Http\Request;
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/2fa/enable', [\App\Http\Controllers\TwoFactorController::class, 'showEnableForm'])->name('2fa.enable.form');
+    Route::post('/2fa/enable', [\App\Http\Controllers\TwoFactorController::class, 'enable'])->name('2fa.enable');
+    Route::get('/2fa/verify', [\App\Http\Controllers\TwoFactorController::class, 'showVerifyForm'])->name('2fa.verify.form');
+    Route::post('/2fa/verify', [\App\Http\Controllers\TwoFactorController::class, 'verify'])->name('2fa.verify');
+    Route::post('/2fa/disable', [\App\Http\Controllers\TwoFactorController::class, 'disable'])->name('2fa.disable');
+});
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -40,7 +49,7 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 Route::get('/careers', [CareersController::class, 'index'])->name('careers.index');
 Route::get('/careers/{slug}', [CareersController::class, 'show'])->name('careers.show');
-Route::post('/careers/{slug}/apply', [CareersController::class, 'apply'])->name('careers.apply');
+Route::post('/careers/{career:slug}/apply', [\App\Http\Controllers\CareerApplyController::class, 'store'])->name('careers.apply');
 
 Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
 
@@ -67,10 +76,7 @@ Route::post('/newsletter', function (Request $request) {
 
 Route::get('/newsletter/thank-you', fn () => view('newsletter.thank-you'))->name('newsletter.thank-you');
 
-Route::get('/search', function (Request $request) {
-    $query = $request->input('q');
-    return view('search', compact('query'));
-})->name('search');
+Route::get('/search', [SearchController::class, 'index'])->name('search.index');
 
 Route::get('/sitemap.xml', [\App\Http\Controllers\SitemapController::class, 'index'])->name('sitemap');
 Route::get('/rss', [\App\Http\Controllers\RssController::class, 'index'])->name('rss');

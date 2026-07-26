@@ -2,7 +2,7 @@
 
 return [
 
-    'driver' => env('HASHING_DRIVER', 'argon2id'),
+    'driver' => env('HASHING_DRIVER', 'bcrypt'),
 
     'argon' => [
         'memory' => 65536,

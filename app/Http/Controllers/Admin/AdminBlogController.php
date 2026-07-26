@@ -50,10 +50,19 @@ class AdminBlogController extends Controller
             'reading_time' => 'nullable|integer|min:1',
             'tags' => 'nullable|array',
             'tags.*' => 'exists:tags,id',
+            'status' => 'nullable|string|in:draft,published,scheduled',
+            'scheduled_at' => 'nullable|date|after:now',
         ]);
 
         $tags = $validated['tags'] ?? [];
         unset($validated['tags']);
+
+        if ($request->filled('scheduled_at')) {
+            $validated['status'] = 'scheduled';
+            $validated['scheduled_at'] = $request->scheduled_at;
+        } elseif (empty($validated['status'])) {
+            $validated['status'] = 'draft';
+        }
 
         $article = BlogArticle::create($validated);
 
@@ -99,10 +108,19 @@ class AdminBlogController extends Controller
             'reading_time' => 'nullable|integer|min:1',
             'tags' => 'nullable|array',
             'tags.*' => 'exists:tags,id',
+            'status' => 'nullable|string|in:draft,published,scheduled',
+            'scheduled_at' => 'nullable|date|after:now',
         ]);
 
         $tags = $validated['tags'] ?? [];
         unset($validated['tags']);
+
+        if ($request->filled('scheduled_at')) {
+            $validated['status'] = 'scheduled';
+            $validated['scheduled_at'] = $request->scheduled_at;
+        } elseif (empty($validated['status'])) {
+            $validated['status'] = 'draft';
+        }
 
         $article->update($validated);
         $article->tags()->sync($tags);

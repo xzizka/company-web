@@ -62,6 +62,11 @@
                 </div>
 
                 <div class="hidden lg:flex items-center gap-3">
+                    <a href="{{ route('search.index') }}" class="text-nexus-navy-600 hover:text-nexus-cyan dark:text-nexus-navy-300 dark:hover:text-nexus-cyan transition-colors" aria-label="Search">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </a>
                     <button @click="darkMode = !darkMode" class="p-2 text-nexus-navy-600 hover:text-nexus-cyan dark:text-nexus-navy-300 dark:hover:text-nexus-cyan transition-colors rounded-lg hover:bg-gray-100 dark:hover:bg-nexus-navy-800" aria-label="Toggle dark mode">
                         <svg x-show="!darkMode" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -103,6 +108,11 @@
                     </a>
                 @endforeach
                 <div class="pt-2 pb-1 flex items-center gap-3">
+                    <a href="{{ route('search.index') }}" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-nexus-navy-600 hover:text-nexus-cyan dark:text-nexus-navy-300 dark:hover:text-nexus-cyan rounded-lg" aria-label="Search">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </a>
                     <button @click="darkMode = !darkMode" class="min-h-[44px] min-w-[44px] flex items-center justify-center text-nexus-navy-600 hover:text-nexus-cyan dark:text-nexus-navy-300 dark:hover:text-nexus-cyan rounded-lg">
                         <svg x-show="!darkMode" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>

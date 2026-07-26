@@ -28,6 +28,8 @@ class StoreBlogArticleRequest extends FormRequest
             'is_published' => ['boolean'],
             'published_at' => ['nullable', 'date'],
             'reading_time' => ['integer'],
+            'status' => ['nullable', 'string', 'in:draft,published,scheduled'],
+            'scheduled_at' => ['nullable', 'date', 'after:now'],
         ];
     }
 }

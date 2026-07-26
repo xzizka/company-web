@@ -117,4 +117,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         lazyImages.forEach(img => imageObserver.observe(img));
     }
+
+    // Trix editor initialization
+    document.addEventListener('trix-initialize', function(e) {
+        e.target.toolbarElement.querySelector('.trix-button--icon-strike').remove();
+    });
 });

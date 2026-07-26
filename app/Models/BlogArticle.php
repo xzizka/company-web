@@ -15,12 +15,14 @@ class BlogArticle extends Model
         'title', 'slug', 'content', 'excerpt', 'featured_image',
         'category_id', 'author_id', 'meta_title', 'meta_description',
         'is_published', 'published_at', 'views_count', 'reading_time',
+        'status', 'scheduled_at',
     ];
 
     protected function casts(): array
     {
         return [
             'published_at' => 'datetime',
+            'scheduled_at' => 'datetime',
             'is_published' => 'boolean',
             'views_count' => 'integer',
         ];
@@ -52,6 +54,12 @@ class BlogArticle extends Model
             ->whereNotNull('published_at')
             ->where('published_at', '<=', now())
             ->orderByDesc('published_at');
+    }
+
+    public function scopeScheduled(Builder $query): Builder
+    {
+        return $query->where('status', 'scheduled')
+            ->where('scheduled_at', '<=', now());
     }
 
     public function scopeOrdered(Builder $query): Builder

@@ -8,6 +8,8 @@
 
 > Intelligent Infrastructure for the AI Era
 
+![NexusCore Homepage v1.0.0](docs/screenshots/homepage-v1.0.0.png)
+
 A premium corporate website for NexusCore Technologies, a fictional cloud infrastructure and AI platform company headquartered in Dublin, Ireland. Built with Laravel 12, Tailwind CSS, and Alpine.js.
 
 ## Features

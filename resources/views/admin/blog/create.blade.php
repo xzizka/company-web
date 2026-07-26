@@ -57,10 +57,7 @@
                             </div>
                         </div>
                         <div>
-                            <label for="content" class="block text-sm font-medium text-gray-700 mb-1">Content *</label>
-                            <textarea name="content" id="content" rows="20" required
-                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 font-mono text-sm"
-                                placeholder="Write your article content here (HTML/Markdown supported)">{{ old('content') }}</textarea>
+                            <x-trix-editor name="content" :value="old('content')" label="Content" />
                         </div>
                         <div>
                             <label for="excerpt" class="block text-sm font-medium text-gray-700 mb-1">Excerpt</label>
@@ -78,17 +75,19 @@
                 <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
                     <h2 class="text-lg font-semibold text-gray-900 mb-4">Publish Settings</h2>
                     <div class="space-y-4">
-                        <div x-data="{ published: {{ old('is_published', false) ? 'true' : 'false' }} }">
-                            <label class="flex items-center justify-between cursor-pointer">
-                                <span class="text-sm font-medium text-gray-700">Published</span>
-                                <input type="hidden" name="is_published" :value="published">
-                                <button type="button" @click="published = published === 'true' ? 'false' : 'true'"
-                                    :class="published === 'true' ? 'bg-indigo-600' : 'bg-gray-300'"
-                                    class="relative inline-flex h-6 w-11 items-center rounded-full transition-colors">
-                                    <span :class="published === 'true' ? 'translate-x-6' : 'translate-x-1'"
-                                        class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform"></span>
-                                </button>
-                            </label>
+                        <div>
+                            <label for="status" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                            <select name="status" id="status" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                <option value="draft" {{ old('status') === 'draft' ? 'selected' : '' }}>Draft</option>
+                                <option value="published" {{ old('status') === 'published' ? 'selected' : '' }}>Published</option>
+                                <option value="scheduled" {{ old('status') === 'scheduled' ? 'selected' : '' }}>Scheduled</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="scheduled_at" class="block text-sm font-medium text-gray-700 mb-1">Schedule Publication</label>
+                            <input type="datetime-local" name="scheduled_at" id="scheduled_at" value="{{ old('scheduled_at') }}"
+                                class="w-full rounded-lg border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <p class="text-xs text-gray-500 mt-1">Leave empty to publish immediately. Set a date to schedule for later.</p>
                         </div>
                         <div>
                             <label for="published_at" class="block text-sm font-medium text-gray-700 mb-1">Published At</label>

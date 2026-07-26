@@ -33,4 +33,9 @@ class Customer extends Model
     {
         return $query->where('is_active', true)->orderBy('sort_order');
     }
+
+    public function scopeFeatured($query)
+    {
+        return $query->where('is_featured', true);
+    }
 }
