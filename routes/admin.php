@@ -73,4 +73,27 @@ Route::middleware(['auth', EnsureUserIsAdmin::class])->prefix('admin')->name('ad
     // Webhooks
     Route::resource('webhooks', \App\Http\Controllers\WebhookController::class);
     Route::post('webhooks/{webhook}/test', [\App\Http\Controllers\WebhookController::class, 'test'])->name('webhooks.test');
+
+    // A/B Tests
+    Route::resource('ab-tests', \App\Http\Controllers\Admin\AbTestController::class);
+
+    // Landing Pages
+    Route::resource('landing-pages', \App\Http\Controllers\Admin\LandingPageController::class);
+
+    // Email Campaigns
+    Route::resource('campaigns', \App\Http\Controllers\Admin\EmailCampaignController::class);
+    Route::post('campaigns/{campaign}/send', [\App\Http\Controllers\Admin\EmailCampaignController::class, 'send'])->name('campaigns.send');
+
+    // Feedback Surveys
+    Route::resource('feedback', \App\Http\Controllers\Admin\FeedbackController::class);
+    Route::get('feedback/{survey}/export', [\App\Http\Controllers\Admin\FeedbackController::class, 'export'])->name('feedback.export');
+
+    // NPS
+    Route::get('nps', [\App\Http\Controllers\Admin\NpsController::class, 'index'])->name('nps.index');
+    Route::post('nps', [\App\Http\Controllers\Admin\NpsController::class, 'store'])->name('nps.store');
+    Route::delete('nps/{npsScore}', [\App\Http\Controllers\Admin\NpsController::class, 'destroy'])->name('nps.destroy');
+    Route::get('nps/export', [\App\Http\Controllers\Admin\NpsController::class, 'export'])->name('nps.export');
+
+    // SEO Audit
+    Route::get('seo-audit', [\App\Http\Controllers\Admin\SeoAuditController::class, 'index'])->name('seo-audit.index');
 });

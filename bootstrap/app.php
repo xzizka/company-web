@@ -26,6 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\DetectLocale::class,
         ]);
+
+        $middleware->validateCsrfTokens(except: [
+            'api/marketing/*',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

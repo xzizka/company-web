@@ -36,3 +36,12 @@ Route::prefix('v1')->group(function () {
 });
 
 Route::post('/graphql', \App\Http\Controllers\GraphqlController::class)->name('api.graphql');
+
+Route::prefix('marketing')->middleware('web')->group(function () {
+    Route::post('/ab-test/{testSlug}/variant', [\App\Http\Controllers\MarketingController::class, 'assignVariant'])->name('api.ab-test.variant');
+    Route::post('/ab-test/{testSlug}/convert', [\App\Http\Controllers\MarketingController::class, 'recordConversion'])->name('api.ab-test.convert');
+    Route::post('/track', [\App\Http\Controllers\MarketingController::class, 'trackConversion'])->name('api.marketing.track');
+    Route::post('/feedback', [\App\Http\Controllers\MarketingController::class, 'submitFeedback'])->name('api.marketing.feedback');
+    Route::post('/nps', [\App\Http\Controllers\MarketingController::class, 'submitNps'])->name('api.marketing.nps');
+    Route::post('/cookie-consent', [\App\Http\Controllers\MarketingController::class, 'storeCookieConsent'])->name('api.marketing.consent');
+});

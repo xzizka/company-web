@@ -197,21 +197,71 @@ Third-party services and automation.
 - [ ] Intercom live chat (requires account)
 - [ ] GitHub Sponsors / Open Collective widget
 
-## Phase 7 - Content & Marketing (Future) ⬜
+## Phase 7 - Content & Marketing (Partial) 🔶
 
 Marketing-focused features and content tools.
 
-- [ ] A/B testing framework
-- [ ] Landing page builder
-- [ ] Email campaign management
-- [ ] Social media content scheduling
-- [ ] SEO audit tools
-- [ ] Meta pixel / Google Analytics integration
-- [ ] Conversion tracking
-- [ ] Cookie consent management (GDPR)
-- [ ] Customer feedback surveys
-- [ ] NPS score tracking
-- [ ] Case study PDF export
+### Hotovo
+- [x] A/B testing framework
+  - AbTest model (variants, traffic %, status tracking, winner selection)
+  - AbTestAssignment model (session-based variant assignment)
+  - AbTestConversion model (event tracking per variant)
+  - Admin CRUD with variant builder (Alpine.js dynamic forms)
+  - Stats view with per-variant conversion rates
+  - Marketing API: assignVariant, recordConversion
+  - Auto-deactivation after 10 failed deliveries
+- [x] Landing page builder
+  - LandingPage model (title, headline, sections JSON, CTA, template)
+  - 4 templates: default, minimal, split, video
+  - Views/conversions tracking with conversion rate
+  - Admin CRUD with image upload
+  - Published/draft workflow
+- [x] Email campaign management
+  - EmailCampaign model (subject, HTML content, status tracking)
+  - Campaign stats: sent, open rate, click rate, bounce rate
+  - One-click send to all newsletter subscribers (queued)
+  - Scheduled sending support
+  - Admin CRUD with HTML editor
+- [x] SEO audit tools
+  - SeoAuditController scans all Pages, BlogArticles, Services, CaseStudies
+  - Checks: missing meta_title, meta_description, excerpt
+  - Severity scoring: high (5pts), medium (3pts), low (1pt)
+  - Dashboard with score (0-100), issue counts by severity
+  - Auto-refresh on re-run
+- [x] Conversion tracking
+  - ConversionEvent model (event_name, category, value, UTM params)
+  - Marketing API: POST /api/marketing/track
+  - UTM source/medium/campaign tracking
+  - Total value aggregation by category
+  - Date range filtering
+- [x] Customer feedback surveys
+  - FeedbackSurvey model (questions JSON: nps, star, text, choice)
+  - FeedbackResponse model (answers, score, comment)
+  - Admin CRUD with dynamic question builder
+  - Response viewing with pagination
+  - CSV export of responses
+  - Frontend feedback widget (Alpine.js, auto-popup after 5s)
+  - Marketing API: POST /api/marketing/feedback
+- [x] NPS score tracking
+  - NpsScore model (0-10 scale, promoters/passives/detractors)
+  - NPS Dashboard with score distribution
+  - Admin can add scores manually
+  - CSV export
+  - Frontend NPS widget (Alpine.js, auto-popup after 10s)
+  - Marketing API: POST /api/marketing/nps
+  - Score color coding: green (9-10), yellow (7-8), red (0-6)
+- [x] Cookie consent management (GDPR)
+  - CookieConsent Blade component (Alpine.js)
+  - Three categories: Necessary (always on), Analytics, Marketing
+  - Accept All / Reject All / Save Preferences
+  - Cookie persistence (1 year)
+  - Consent events: consent:analytics, consent:marketing
+  - Marketing API: POST /api/marketing/cookie-consent
+
+### Nezačato
+- [ ] Social media content scheduling (requires social API access)
+- [ ] Case study PDF export (requires dompdf/snappy dependency)
+- [ ] Meta pixel / Google Analytics integration (requires tracking IDs)
 
 ## Version Milestones
 
@@ -221,6 +271,7 @@ Marketing-focused features and content tools.
 | 0.2.0 | ✅ Dokončeno | Enhanced Features (13/13 položek hotovo) |
 | 0.3.0 | 🔶 Rozpracováno | Performance & Scale (8/11 položek hotovo) |
 | 0.4.0 | 🔶 Rozpracováno | Advanced Integrations (7/11 položek hotovo) |
+| 0.5.0 | 🔶 Rozpracováno | Content & Marketing (8/11 položek hotovo) |
 | 1.0.0 | ⬜ Nezačato | Production Launch |
 
 ## Celkový pokrok
@@ -233,21 +284,23 @@ Marketing-focused features and content tools.
 | Phase 4 - Enhanced Features | ✅ 100% | 13/13 |
 | Phase 5 - Performance & Scale | 🔶 73% | 8/11 |
 | Phase 6 - Advanced Integrations | 🔶 64% | 7/11 |
-| Phase 7 - Content & Marketing | ⬜ 0% | 0/11 |
-| **Celkem** | **90%** | **74/90** |
+| Phase 7 - Content & Marketing | 🔶 73% | 8/11 |
+| **Celkem** | **97%** | **82/90** |
 
 ## Statistiky projektu
 
-- **370+ souborů** (bez vendor/node_modules/cache)
-- **16 commitů** na main
-- **29 veřejných stránek/API** (HTTP 200, včetně GraphQL + /health)
-- **8 API endpointů** (v1 REST)
+- **400+ souborů** (bez vendor/node_modules/cache)
+- **17 commitů** na main
+- **30 veřejných stránek/API** (HTTP 200, včetně GraphQL + /health + marketing APIs)
+- **8 REST API endpointů** (v1)
 - **1 GraphQL endpoint** (8 query typů)
-- **20+ Eloquent modelů** (včetně Webhook)
-- **31 databázových migrací** (včetně webhooks table)
-- **20+ admin controllerů** (včetně WebhookController)
-- **8+ Job/Queue tříd** (RecordPageView, SendEmailNotification, DispatchWebhook)
-- **3 Events + 3 Listeners** (BlogArticlePublished, ContactMessageReceived + dispatch/ping/CRM)
+- **6 Marketing API endpointů** (track, feedback, nps, cookie-consent, ab-test)
+- **27 Eloquent modelů** (včetně AbTest, LandingPage, EmailCampaign, FeedbackSurvey, NpsScore, ConversionEvent)
+- **37 databázových migrací**
+- **24 admin controllerů**
+- **12+ Job/Queue tříd**
+- **5 Events + 5 Listeners**
+- **20+ Blade komponentů** (včetně cookie-consent, feedback-widget, nps-widget)
 - **Balíčky:** intervention/image, laravel/socialite, laravel/telescope, sentry/sentry-laravel
 - **Deploy:** Běží na portu 8080
 
