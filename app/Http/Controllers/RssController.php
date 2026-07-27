@@ -8,7 +8,7 @@ class RssController extends Controller
 {
     public function index()
     {
-        $articles = BlogArticle::published()->latest('published_at')->limit(20)->get();
+        $articles = BlogArticle::published()->with(['category', 'author'])->latest('published_at')->limit(20)->get();
         $siteUrl = config('seo.site_url', 'https://nexuscore.io');
 
         $rss = '<?xml version="1.0" encoding="UTF-8"?>';

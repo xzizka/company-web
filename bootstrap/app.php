@@ -21,6 +21,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->append(\App\Http\Middleware\PerformanceHeaders::class);
         $middleware->append(\App\Http\Middleware\TrackPageViews::class);
+        $middleware->append(\App\Http\Middleware\ShareSeoData::class);
 
         $middleware->web(append: [
             \App\Http\Middleware\DetectLocale::class,

@@ -21,14 +21,14 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', [
             'totalPosts' => BlogArticle::count(),
-            'publishedPosts' => BlogArticle::where('status', 'published')->count(),
-            'draftPosts' => BlogArticle::where('status', 'draft')->count(),
+            'publishedPosts' => BlogArticle::where('is_published', true)->count(),
+            'draftPosts' => BlogArticle::where('is_published', false)->count(),
             'totalTeam' => TeamMember::count(),
             'totalServices' => Service::count(),
             'totalContacts' => ContactMessage::count(),
             'totalCustomers' => Customer::count(),
             'totalTestimonials' => Testimonial::count(),
-            'recentPosts' => BlogArticle::latest()->take(5)->get(),
+            'recentPosts' => BlogArticle::with(['category', 'author'])->latest()->take(5)->get(),
             'recentMessages' => ContactMessage::latest()->take(5)->get(),
             'totalViewsToday' => $totalViewsToday,
             'totalViewsMonth' => $totalViewsMonth,

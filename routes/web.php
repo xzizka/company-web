@@ -103,3 +103,5 @@ Route::post('/locale/{locale}', function (string $locale) {
     cookie()->queue(cookie('locale', $locale, 60 * 24 * 365));
     return redirect()->back();
 })->name('locale.set');
+
+Route::get('/health', \App\Http\Controllers\HealthCheckController::class)->name('health');

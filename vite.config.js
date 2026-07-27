@@ -13,4 +13,15 @@ export default defineConfig({
             '@': '/resources',
         },
     },
+    build: {
+        rollupOptions: {
+            output: {
+                manualChunks: {
+                    'alpine': ['alpinejs'],
+                    'vendor': ['alpinejs'],
+                },
+            },
+        },
+        chunkSizeWarningLimit: 500,
+    },
 });

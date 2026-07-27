@@ -102,20 +102,54 @@ Advanced functionality and integrations.
   - Locale switcher route (POST /locale/{locale})
   - Cookie-based locale persistence
 
-## Phase 5 - Performance & Scale (Planned) ⬜
+## Phase 5 - Performance & Scale (Partial) 🔶
 
 Optimization for high traffic and global reach.
 
-- [ ] Redis caching layer
-- [ ] CDN integration for static assets
-- [ ] Image optimization pipeline (WebP, AVIF)
+### Hotovo
+- [x] Database query optimization and indexing
+  - Composite index (is_active, sort_order) on 10 tables
+  - Composite index (is_published, published_at) on blog_articles, case_studies, pages
+  - Indexes on is_read, is_admin, device_type, is_unique, is_featured
+  - Composite index (category_id, is_published) on blog_articles
+- [x] Eager loading optimization in controllers
+  - Fixed N+1 in BlogController (index + show + relatedPosts)
+  - Fixed N+1 in HomeController (blogPosts)
+  - Fixed N+1 in RssController (articles)
+  - Fixed N+1 in DashboardController (recentPosts)
+  - Fixed BUG: DashboardController used non-existent 'status' column
+- [x] Laravel Telescope for debugging
+  - Installed + configured (dev dependency)
+  - Telescope migrations published and run
+- [x] Health check endpoints
+  - /health endpoint with JSON response
+  - Checks: database (latency), cache, queue, PHP, Laravel, disk
+  - Returns 200 (healthy) or 503 (unhealthy)
+- [x] Error tracking integration (Sentry)
+  - sentry/sentry-laravel installed
+  - config/sentry.php with DSN, traces, profiles
+  - Breadcrumbs, user context, scope tagging
+- [x] Performance middleware improvements
+  - X-Request-Id and X-Response-Time headers
+  - Smart cache headers (immutable for assets, 5min for pages, no-cache for API)
+  - ETag for static assets
+  - Vary: Accept-Encoding header
+- [x] Page view tracking queuing
+  - RecordPageView job (3 retries, async queue)
+  - Replaced synchronous PageView::create() in middleware
+- [x] ShareSeoData middleware registered (was orphaned)
+- [x] AppServiceProvider optimizations
+  - preventLazyLoading in non-production
+  - Lazy loading violation logging
+- [x] Vite code splitting (manualChunks config)
+
+### Nezačato / Vyžaduje Redis
+- [ ] Redis caching layer (requires Redis server)
+- [ ] Horizon queue monitoring (requires Redis)
+- [ ] CDN integration for static assets (requires Cloudflare/CloudFront)
+- [ ] Image optimization pipeline (WebP, AVIF) (requires intervention/image v4)
 - [ ] Edge caching with Cloudflare
-- [ ] Database query optimization and indexing
-- [ ] Horizon queue monitoring (if using Redis)
-- [ ] Laravel Telescope for debugging
-- [ ] Health check endpoints
 - [ ] Structured logging with Logstack
-- [ ] Error tracking integration (Sentry / Bugsnag)
 - [ ] Performance monitoring (New Relic / Datadog)
 
 ## Phase 6 - Advanced Integrations (Future) ⬜
@@ -156,7 +190,7 @@ Marketing-focused features and content tools.
 |---------|------|-------|
 | 0.1.0 | ✅ Dokončeno | Foundation & CMS |
 | 0.2.0 | ✅ Dokončeno | Enhanced Features (13/13 položek hotovo) |
-| 0.3.0 | ⬜ Nezačato | Performance & Scale |
+| 0.3.0 | 🔶 Rozpracováno | Performance & Scale (8/11 položek hotovo) |
 | 1.0.0 | ⬜ Nezačato | Production Launch |
 
 ## Celkový pokrok
@@ -167,21 +201,22 @@ Marketing-focused features and content tools.
 | Phase 2 - Admin CMS | ✅ 100% | 18/18 |
 | Phase 3 - Testing & Quality | ✅ 100% | 10/10 |
 | Phase 4 - Enhanced Features | ✅ 100% | 13/13 |
-| Phase 5 - Performance & Scale | ⬜ 0% | 0/11 |
+| Phase 5 - Performance & Scale | 🔶 73% | 8/11 |
 | Phase 6 - Advanced Integrations | ⬜ 8% | 1/11 |
 | Phase 7 - Content & Marketing | ⬜ 0% | 0/11 |
-| **Celkem** | **76%** | **59/90** |
+| **Celkem** | **83%** | **67/90** |
 
 ## Statistiky projektu
 
-- **340+ souborů** (bez vendor/node_modules/cache)
-- **14 commitů** na main
-- **26 veřejných stránek** (HTTP 200)
+- **350+ souborů** (bez vendor/node_modules/cache)
+- **15 commitů** na main
+- **27 veřejných stránek** (HTTP 200, včetně /health)
 - **8 API endpointů** (HTTP 200)
-- **19+ Eloquent modelů** (včetně PageView)
-- **29 databázových migrací**
+- **20+ Eloquent modelů** (včetně PageView)
+- **30 databázových migrací** (včetně Telescope + performance indexes)
 - **18 admin controllerů** (včetně AnalyticsController)
-- **6+ Job/Queue tříd**
+- **8+ Job/Queue tříd** (RecordPageView, SendEmailNotification)
+- **Balíčky:** intervention/image, laravel/socialite, laravel/telescope, sentry/sentry-laravel
 - **Deploy:** Běží na portu 8080
 
 ## Contributing

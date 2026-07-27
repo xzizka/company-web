@@ -2,7 +2,7 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\PageView;
+use App\Jobs\RecordPageView;
 use Closure;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -49,19 +49,19 @@ class TrackPageViews
         } catch (\RuntimeException $e) {
             $sessionId = $request->fingerprint();
         }
+
         $url = $request->path();
         $cacheKey = "pageview:{$sessionId}:{$url}";
 
         $isUnique = !Cache::has($cacheKey);
 
         if ($isUnique) {
-            Cache::put($cacheKey, true, 60 * 24); // 24 minutes
+            Cache::put($cacheKey, true, 60 * 24);
         }
 
         $userAgent = $request->userAgent();
-        $deviceType = $this->detectDeviceType($userAgent);
 
-        PageView::create([
+        RecordPageView::dispatch([
             'url' => '/' . $url,
             'page_title' => $this->getPageTitle($request),
             'ip_address' => $request->ip(),
@@ -69,9 +69,9 @@ class TrackPageViews
             'referrer' => $request->headers->get('referer'),
             'session_id' => $sessionId,
             'user_id' => $request->user()?->id,
-            'device_type' => $deviceType,
+            'device_type' => $this->detectDeviceType($userAgent),
             'is_unique' => $isUnique,
-        ]);
+        ])->onQueue('default');
     }
 
     protected function isBot(Request $request): bool

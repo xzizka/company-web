@@ -17,7 +17,7 @@ class BlogController extends Controller
             $query->where('category_id', $request->category);
         }
 
-        $posts = $query->latest()->paginate(9);
+        $posts = $query->with(['category', 'author'])->latest()->paginate(9);
         $categories = Category::orderBy('name')->get();
         $authors = Author::all();
 
@@ -26,10 +26,11 @@ class BlogController extends Controller
 
     public function show(Request $request, string $slug)
     {
-        $post = BlogArticle::where('slug', $slug)->published()->firstOrFail();
+        $post = BlogArticle::where('slug', $slug)->published()->with(['category', 'author', 'tags'])->firstOrFail();
         $post->incrementViews();
 
         $relatedPosts = BlogArticle::published()
+            ->with(['category', 'author'])
             ->where('id', '!=', $post->id)
             ->where('category_id', $post->category_id)
             ->limit(3)
