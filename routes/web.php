@@ -105,3 +105,7 @@ Route::post('/locale/{locale}', function (string $locale) {
 })->name('locale.set');
 
 Route::get('/health', \App\Http\Controllers\HealthCheckController::class)->name('health');
+
+Route::post('/webhooks/inbound/{provider}', [\App\Http\Controllers\InboundWebhookController::class, 'handle'])
+    ->name('webhooks.inbound')
+    ->where('provider', 'stripe|github');

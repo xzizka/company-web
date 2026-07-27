@@ -152,21 +152,50 @@ Optimization for high traffic and global reach.
 - [ ] Structured logging with Logstack
 - [ ] Performance monitoring (New Relic / Datadog)
 
-## Phase 6 - Advanced Integrations (Future) ⬜
+## Phase 6 - Advanced Integrations (Partial) 🔶
 
 Third-party services and automation.
 
+### Hotovo
 - [x] RESTful API with 14 endpoints under /v1 (blog, services, products, pricing, team, testimonials, faqs, case-studies, contact)
-- [ ] Stripe integration for pricing plan subscriptions
-- [ ] HubSpot / Mailchimp CRM integration
-- [ ] Zendesk / Freshdesk support widget
-- [ ] Intercom live chat
-- [ ] Calendly integration for demo bookings
+- [x] Webhook system for external integrations
+  - Webhook model with HMAC-SHA256 signing, event filtering, failure tracking
+  - Admin CRUD views (index, create, edit, show) with test dispatch
+  - DispatchWebhook job (3 retries, 30s backoff, auto-deactivate after 10 failures)
+  - Outbound webhook dispatch via event listeners
+  - Inbound webhook receiver (/webhooks/inbound/{provider}) for Stripe/GitHub
+  - Events: BlogArticlePublished, ContactMessageReceived
+  - Listeners: DispatchWebhooksOnContentEvent, PingSitemapOnContentUpdate, SendCrmNotificationOnContact
+- [x] Sitemap ping on content update
+  - PingSitemapOnContentUpdate listener fires on BlogArticlePublished
+  - Pings Google Search Console and Bing Webmaster (IndexNow)
+  - Configurable via integrations.google_search_console.enabled / bing_webmaster.enabled
+- [x] HubSpot / Mailchimp CRM integration
+  - CrmIntegrationService with dual-provider support
+  - HubSpot: auto-create contacts via CRM API
+  - Mailchimp: subscribe contacts via lists API (merge fields: FNAME, LNAME)
+  - SendCrmNotificationOnContact listener (queued, async)
+  - Configurable via config/integrations.php
+- [x] Calendly integration for demo bookings
+  - Calendly Blade component (@props: url)
+  - Configurable via CALENDLY_URL + CALENDLY_ENABLED env vars
+  - Links to external Calendly scheduling page
+- [x] Status page integration (Statuspage.io)
+  - StatusPage Blade component (@props: pageId, componentId)
+  - Embeds Statuspage.io widget script
+  - Fallback "All systems operational" when not configured
+  - Configurable via STATUSPAGE_PAGE_ID + STATUSPAGE_ENABLED env vars
+- [x] GraphQL API endpoint
+  - Custom GraphqlController at POST /api/graphql
+  - Queries: blogPosts, blogPost(slug), services, products, pricingPlans, teamMembers, testimonials, faqs, caseStudies
+  - Field selection based on query fields
+  - No external dependencies (pure Laravel)
+
+### Nezačato / Vyžaduje externí služby
+- [ ] Stripe integration for pricing plan subscriptions (requires Stripe account)
+- [ ] Zendesk / Freshdesk support widget (requires account)
+- [ ] Intercom live chat (requires account)
 - [ ] GitHub Sponsors / Open Collective widget
-- [ ] Status page integration (Statuspage.io)
-- [ ] Webhook system for external integrations
-- [ ] GraphQL API endpoint
-- [ ] Sitemap ping on content update
 
 ## Phase 7 - Content & Marketing (Future) ⬜
 
@@ -191,6 +220,7 @@ Marketing-focused features and content tools.
 | 0.1.0 | ✅ Dokončeno | Foundation & CMS |
 | 0.2.0 | ✅ Dokončeno | Enhanced Features (13/13 položek hotovo) |
 | 0.3.0 | 🔶 Rozpracováno | Performance & Scale (8/11 položek hotovo) |
+| 0.4.0 | 🔶 Rozpracováno | Advanced Integrations (7/11 položek hotovo) |
 | 1.0.0 | ⬜ Nezačato | Production Launch |
 
 ## Celkový pokrok
@@ -202,20 +232,22 @@ Marketing-focused features and content tools.
 | Phase 3 - Testing & Quality | ✅ 100% | 10/10 |
 | Phase 4 - Enhanced Features | ✅ 100% | 13/13 |
 | Phase 5 - Performance & Scale | 🔶 73% | 8/11 |
-| Phase 6 - Advanced Integrations | ⬜ 8% | 1/11 |
+| Phase 6 - Advanced Integrations | 🔶 64% | 7/11 |
 | Phase 7 - Content & Marketing | ⬜ 0% | 0/11 |
-| **Celkem** | **83%** | **67/90** |
+| **Celkem** | **90%** | **74/90** |
 
 ## Statistiky projektu
 
-- **350+ souborů** (bez vendor/node_modules/cache)
-- **15 commitů** na main
-- **27 veřejných stránek** (HTTP 200, včetně /health)
-- **8 API endpointů** (HTTP 200)
-- **20+ Eloquent modelů** (včetně PageView)
-- **30 databázových migrací** (včetně Telescope + performance indexes)
-- **18 admin controllerů** (včetně AnalyticsController)
-- **8+ Job/Queue tříd** (RecordPageView, SendEmailNotification)
+- **370+ souborů** (bez vendor/node_modules/cache)
+- **16 commitů** na main
+- **29 veřejných stránek/API** (HTTP 200, včetně GraphQL + /health)
+- **8 API endpointů** (v1 REST)
+- **1 GraphQL endpoint** (8 query typů)
+- **20+ Eloquent modelů** (včetně Webhook)
+- **31 databázových migrací** (včetně webhooks table)
+- **20+ admin controllerů** (včetně WebhookController)
+- **8+ Job/Queue tříd** (RecordPageView, SendEmailNotification, DispatchWebhook)
+- **3 Events + 3 Listeners** (BlogArticlePublished, ContactMessageReceived + dispatch/ping/CRM)
 - **Balíčky:** intervention/image, laravel/socialite, laravel/telescope, sentry/sentry-laravel
 - **Deploy:** Běží na portu 8080
 

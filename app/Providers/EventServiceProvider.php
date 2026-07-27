@@ -2,23 +2,27 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Event;
+use App\Events\BlogArticlePublished;
+use App\Events\ContactMessageReceived;
+use App\Listeners\DispatchWebhooksOnContentEvent;
+use App\Listeners\PingSitemapOnContentUpdate;
+use App\Listeners\SendCrmNotificationOnContact;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
 
 class EventServiceProvider extends ServiceProvider
 {
-    /**
-     * The event to listener mappings for the application.
-     *
-     * @var array<class-string, array<class-string>>
-     */
-    protected $listen = [];
+    protected $listen = [
+        BlogArticlePublished::class => [
+            PingSitemapOnContentUpdate::class,
+            DispatchWebhooksOnContentEvent::class,
+        ],
+        ContactMessageReceived::class => [
+            SendCrmNotificationOnContact::class,
+        ],
+    ];
 
-    /**
-     * Register any other events for your application.
-     */
     public function boot(): void
     {
-        //
+        parent::boot();
     }
 }

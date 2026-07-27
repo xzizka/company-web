@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ContactMessage;
 use App\Http\Requests\StoreContactMessageRequest;
 use App\Jobs\SendEmailNotification;
+use App\Events\ContactMessageReceived;
 
 class ContactController extends Controller
 {
@@ -16,6 +17,8 @@ class ContactController extends Controller
     public function store(StoreContactMessageRequest $request)
     {
         $contactMessage = ContactMessage::create($request->validated());
+
+        ContactMessageReceived::dispatch($contactMessage);
 
         SendEmailNotification::dispatch(
             'contact',

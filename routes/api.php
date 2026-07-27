@@ -34,3 +34,5 @@ Route::prefix('v1')->group(function () {
     Route::get('/case-studies/{caseStudy:slug}', [CaseStudyApiController::class, 'show'])->name('api.case-studies.show');
     Route::post('/contact', [ContactApiController::class, 'store'])->name('api.contact.store');
 });
+
+Route::post('/graphql', \App\Http\Controllers\GraphqlController::class)->name('api.graphql');

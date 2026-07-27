@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Author;
 use App\Models\Tag;
 use App\Traits\HandlesImageUploads;
+use App\Events\BlogArticlePublished;
 use Illuminate\Http\Request;
 
 class AdminBlogController extends Controller
@@ -80,6 +81,10 @@ class AdminBlogController extends Controller
             $article->tags()->sync($tags);
         }
 
+        if ($article->is_published && $article->published_at) {
+            BlogArticlePublished::dispatch($article, 'created');
+        }
+
         return redirect()->route('admin.blog.index')
             ->with('success', 'Blog article created successfully.');
     }
@@ -142,6 +147,10 @@ class AdminBlogController extends Controller
 
         $article->update($validated);
         $article->tags()->sync($tags);
+
+        if ($article->is_published && $article->published_at) {
+            BlogArticlePublished::dispatch($article, 'updated');
+        }
 
         return redirect()->route('admin.blog.index')
             ->with('success', 'Blog article updated successfully.');
